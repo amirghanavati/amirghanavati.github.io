@@ -3,6 +3,10 @@ site_url = "https://amirghanavati.github.io/"
 site_name = "Go Knowledge Base"
 use_directory_urls = true
 exclude_docs = "markdown.md"
+not_in_nav = """
+/en/course-exercises.md
+/fa/course-exercises.md
+"""
 # site_description = "Your project description"
 # site_author = "Your name"
 
@@ -14,17 +18,48 @@ exclude_docs = "markdown.md"
 
 nav = [
   "index.md",
-  { English = [
-    "en/index.md",
-    "en/introduction.md",
-    "en/getting-to-know-go.md",
-    "en/data-structures-and-functions.md",
-    "en/pointers-and-structs.md",
-    "en/concurrency.md",
-    "en/errors.md",
-    "en/testing.md",
-    "en/course-exercises.md",
-    { "Go Projects" = [
+  { "Go Knowledge Base" = [
+    { "English" = [
+      "en/index.md",
+      "en/introduction.md",
+      "en/getting-to-know-go.md",
+      "en/data-structures-and-functions.md",
+      "en/pointers-and-structs.md",
+      "en/concurrency.md",
+      "en/errors.md",
+      "en/testing.md",
+      "en/toward-larger-projects.md",
+      "en/project-1.md",
+      "en/databases-and-gorm.md",
+      "en/networking-and-backend-fundamentals.md",
+      "en/gin.md",
+      "en/echo.md",
+      "en/websocket.md",
+      "en/project-2.md",
+      "en/microservices.md",
+    ] },
+    { "فارسی" = [
+      "fa/index.md",
+      "fa/introduction.md",
+      "fa/getting-to-know-go.md",
+      "fa/data-structures-and-functions.md",
+      "fa/pointers-and-structs.md",
+      "fa/concurrency.md",
+      "fa/errors.md",
+      "fa/testing.md",
+      "fa/toward-larger-projects.md",
+      "fa/project-1.md",
+      "fa/databases-and-gorm.md",
+      "fa/networking-and-backend-fundamentals.md",
+      "fa/gin.md",
+      "fa/echo.md",
+      "fa/websocket.md",
+      "fa/project-2.md",
+      "fa/microservices.md",
+    ] },
+  ] },
+  { "Go Projects" = [
+    { "English" = [
       "en/go-projects/index.md",
       "en/go-projects/add-element.md",
       "en/go-projects/find-min.md",
@@ -33,27 +68,7 @@ nav = [
       "en/go-projects/remove-duplicates.md",
       "en/go-projects/trim-capacity.md",
     ] },
-    "en/toward-larger-projects.md",
-    "en/project-1.md",
-    "en/databases-and-gorm.md",
-    "en/networking-and-backend-fundamentals.md",
-    "en/gin.md",
-    "en/echo.md",
-    "en/websocket.md",
-    "en/project-2.md",
-    "en/microservices.md",
-  ] },
-  { "فارسی" = [
-    "fa/index.md",
-    "fa/introduction.md",
-    "fa/getting-to-know-go.md",
-    "fa/data-structures-and-functions.md",
-    "fa/pointers-and-structs.md",
-    "fa/concurrency.md",
-    "fa/errors.md",
-    "fa/testing.md",
-    "fa/course-exercises.md",
-    { "تمرین‌های Go Projects" = [
+    { "فارسی" = [
       "fa/go-projects/index.md",
       "fa/go-projects/add-element.md",
       "fa/go-projects/find-min.md",
@@ -62,19 +77,10 @@ nav = [
       "fa/go-projects/remove-duplicates.md",
       "fa/go-projects/trim-capacity.md",
     ] },
-    "fa/toward-larger-projects.md",
-    "fa/project-1.md",
-    "fa/databases-and-gorm.md",
-    "fa/networking-and-backend-fundamentals.md",
-    "fa/gin.md",
-    "fa/echo.md",
-    "fa/websocket.md",
-    "fa/project-2.md",
-    "fa/microservices.md",
   ] },
 ]
 
-extra_css = ["stylesheets/knowledge-base.css?v=2"]
+extra_css = ["stylesheets/knowledge-base.css?v=3"]
 # extra_javascript = ["javascripts/extra.js"]
 
 [project.extra.documentation_status_labels]

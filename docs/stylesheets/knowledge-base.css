@@ -91,3 +91,35 @@ html[lang="fa"] {
   background: var(--md-code-bg-color);
   font-weight: 650;
 }
+
+.kb-sections {
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+}
+
+.kb-sections .md-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding-inline: 0.8rem;
+}
+
+.kb-sections a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.35rem 0.65rem;
+  border-block-end: 0.125rem solid transparent;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.kb-sections a:hover,
+.kb-sections a:focus-visible {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.kb-sections a[aria-current="location"] {
+  border-block-end-color: currentColor;
+  font-weight: 700;
+}

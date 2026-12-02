@@ -5,13 +5,27 @@
 {% set locale = path[:2] if path[:3] in ["en/", "fa/"] else "en" %}
 {% set is_persian = locale == "fa" %}
 {% set topic_path = path[3:] if path[:3] in ["en/", "fa/"] else "" %}
-{% set syllabus_section = nav.items | selectattr("title", "equalto", "فارسی" if is_persian else "English") | first %}
+{% set is_projects = topic_path[:12] == "go-projects/" or topic_path == "course-exercises/" %}
+{% set section_title = "Go Projects" if is_projects else "Go Knowledge Base" %}
+{% set site_section = nav.items | selectattr("title", "equalto", section_title) | first %}
+{% set section_nav = site_section.children | selectattr("title", "equalto", "فارسی" if is_persian else "English") | first %}
+{% set knowledge_home = locale ~ "/" %}
+{% set projects_home = knowledge_home ~ "go-projects/" %}
 
 {% block extrahead %}
   {% if page %}
     <link rel="alternate" hreflang="en" href="{{ ('en/' ~ topic_path) | url }}">
     <link rel="alternate" hreflang="fa" href="{{ ('fa/' ~ topic_path) | url }}">
   {% endif %}
+{% endblock %}
+
+{% block tabs %}
+  <nav class="kb-sections" aria-label="{{ 'بخش‌های سایت' if is_persian else 'Site sections' }}">
+    <div class="md-grid">
+      <a href="{{ knowledge_home | url }}" lang="en" dir="ltr"{% if not is_projects %} aria-current="location"{% endif %}>Go Knowledge Base</a>
+      <a href="{{ projects_home | url }}" lang="en" dir="ltr"{% if is_projects %} aria-current="location"{% endif %}>Go Projects</a>
+    </div>
+  </nav>
 {% endblock %}
 
 {% block content %}
@@ -32,7 +46,7 @@
   {% if page.meta.syllabus %}
     <section class="kb-syllabus" aria-labelledby="course-syllabus">
       <h2 id="course-syllabus">{{ 'سرفصل‌های دوره' if is_persian else 'Course syllabus' }}</h2>
-      {% set topics = syllabus_section.children | rejectattr("url", "equalto", locale ~ "/") | list if syllabus_section else [] %}
+      {% set topics = section_nav.children | rejectattr("url", "equalto", locale ~ "/") | list if section_nav else [] %}
       {% set learning_progress = config.extra.learning_progress %}
       {% if topics %}
         <table class="kb-syllabus-table" aria-labelledby="course-syllabus">
