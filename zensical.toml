@@ -24,6 +24,15 @@ nav = [
     "en/errors.md",
     "en/testing.md",
     "en/course-exercises.md",
+    { "Go Projects" = [
+      "en/go-projects/index.md",
+      "en/go-projects/add-element.md",
+      "en/go-projects/find-min.md",
+      "en/go-projects/reverse-slice.md",
+      "en/go-projects/swap-elements.md",
+      "en/go-projects/remove-duplicates.md",
+      "en/go-projects/trim-capacity.md",
+    ] },
     "en/toward-larger-projects.md",
     "en/project-1.md",
     "en/databases-and-gorm.md",
@@ -44,6 +53,15 @@ nav = [
     "fa/errors.md",
     "fa/testing.md",
     "fa/course-exercises.md",
+    { "تمرین‌های Go Projects" = [
+      "fa/go-projects/index.md",
+      "fa/go-projects/add-element.md",
+      "fa/go-projects/find-min.md",
+      "fa/go-projects/reverse-slice.md",
+      "fa/go-projects/swap-elements.md",
+      "fa/go-projects/remove-duplicates.md",
+      "fa/go-projects/trim-capacity.md",
+    ] },
     "fa/toward-larger-projects.md",
     "fa/project-1.md",
     "fa/databases-and-gorm.md",
@@ -73,6 +91,13 @@ concurrency = "todo"
 errors = "todo"
 testing = "todo"
 course-exercises = "todo"
+go-projects = "done"
+"go-projects/add-element" = "done"
+"go-projects/find-min" = "done"
+"go-projects/reverse-slice" = "done"
+"go-projects/swap-elements" = "done"
+"go-projects/remove-duplicates" = "done"
+"go-projects/trim-capacity" = "done"
 toward-larger-projects = "todo"
 project-1 = "todo"
 databases-and-gorm = "todo"
@@ -177,7 +202,7 @@ pymdownx.keys = {}
 pymdownx.magiclink = {}
 pymdownx.mark = {}
 pymdownx.smartsymbols = {}
-# pymdownx.snippets.base_path = "includes"
+pymdownx.snippets = { base_path = ["includes"], check_paths = true }
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]
