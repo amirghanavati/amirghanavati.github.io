@@ -2,7 +2,13 @@
 title: Go Projects
 ---
 
-Practice using pointers to read and update Go slices. Each exercise includes a prompt, an example, and a worked solution.
+Short Go concept notes and exercises with worked solutions.
+
+## Concept notes
+
+- [Structs, pointers, and numeric results](struct-pointer-notes.md)
+
+## Pointers and slices
 
 | Exercise | What you’ll practice |
 | --- | --- |

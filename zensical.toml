@@ -61,6 +61,7 @@ nav = [
   { "Go Projects" = [
     { "English" = [
       "en/go-projects/index.md",
+      "en/go-projects/struct-pointer-notes.md",
       "en/go-projects/add-element.md",
       "en/go-projects/find-min.md",
       "en/go-projects/reverse-slice.md",
@@ -70,6 +71,7 @@ nav = [
     ] },
     { "فارسی" = [
       "fa/go-projects/index.md",
+      "fa/go-projects/struct-pointer-notes.md",
       "fa/go-projects/add-element.md",
       "fa/go-projects/find-min.md",
       "fa/go-projects/reverse-slice.md",
@@ -98,6 +100,7 @@ errors = "todo"
 testing = "todo"
 course-exercises = "todo"
 go-projects = "done"
+"go-projects/struct-pointer-notes" = "done"
 "go-projects/add-element" = "done"
 "go-projects/find-min" = "done"
 "go-projects/reverse-slice" = "done"
