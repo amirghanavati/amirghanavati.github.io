@@ -2,34 +2,64 @@
 title: Structs, pointers, and numeric results
 ---
 
-## Returning a pointer
+## Structs and pointers
+
+These examples share one struct.
+
+```go
+--8<-- "go-projects/scooter/type.go"
+```
+
+### Returning a pointer
 
 **Can a Go function return a pointer to a struct it just created?**
 
-Yes. In `return &Counter{Value: 3}`, the returned pointer stays valid after the function returns. Go keeps the value alive while it is reachable.
+Taking the address of the struct literal gives the caller a `*Scooter`. Go keeps the struct alive while it is reachable, so the pointer stays valid after the function returns.
 
-## Selecting a field through a pointer
+```go
+--8<-- "go-projects/scooter/new-scooter.go"
+```
+
+### Selecting a field through a pointer
 
 **Do you need to write `(*p).Value` to read a field through a struct pointer?**
 
-No. Go lets you write `p.Value` for the same field access. Both forms require `p` to point to a struct. Accessing a field through a nil pointer panics.
+Go implicitly dereferences a struct pointer when you select a field. Here, `s.speed` is equivalent to `(*s).speed`. The caller supplies a valid pointer.
 
-## Returning a field by value
+```go
+--8<-- "go-projects/scooter/get-speed.go"
+```
+
+### Returning a field by value
 
 **Will an `int` returned from a field change if the field is updated later?**
 
-No. Returning `p.Value` copies the integer. If `before := p.Value` reads `3` and you then set `p.Value = 8`, `before` is still `3`. The struct pointer gives you access to the field, and the return type determines what the caller receives.
+The returned `int` is a copy of the battery value at the time of the call. If `before := GetBattery(s)` captures `30` and another call later changes the battery to `35`, `before` still holds `30`.
 
-## Updating caller-owned data
+```go
+--8<-- "go-projects/scooter/get-battery.go"
+```
+
+### Updating caller-owned data
 
 **Can a function with no return values update the caller’s struct?**
 
-Yes. If `p` points to the caller’s struct, `p.Value += 2` changes the original field. Assigning a different pointer to the local parameter `p` only changes that parameter.
+The assignment to `s.battery` updates the caller’s struct through the pointer. The caller can read the updated charge after the function returns. The `min` calls cap the battery at `100`.
 
-## Preserving fractional results
+```go
+--8<-- "go-projects/scooter/charge-scooter.go"
+```
+
+## Numeric operations
+
+### Preserving fractional results
 
 **How do you divide two integers and return a string with exactly two decimal places?**
 
-Convert the operands before division. With integer variables `total = 7` and `count = 4`, `fmt.Sprintf("%.2f", float64(total)/float64(count))` returns `"1.75"`. Integer division first would discard the fraction. Check that the divisor is nonzero when it comes from input.
+Convert both operands to `float64` before dividing. `strconv.FormatFloat` with `'f'` and precision `2` formats the result with exactly two decimal places. For example, distance `7` at speed `4` produces `"1.75"`.
 
-[Notes on GitHub](https://github.com/amirghanavati/go_projects/tree/main/intermediate/pointers-and-structs)
+```go
+--8<-- "go-projects/scooter/try-ride.go"
+```
+
+[Complete Go source on GitHub](https://github.com/amirghanavati/go_projects/blob/main/intermediate/pointers-and-structs/solution/scooter.go)
