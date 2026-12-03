@@ -30,16 +30,6 @@ Go implicitly dereferences a struct pointer when you select a field. Here, `s.sp
 --8<-- "go-projects/scooter/get-speed.go"
 ```
 
-### Returning a field by value
-
-**Will an `int` returned from a field change if the field is updated later?**
-
-The returned `int` is a copy of the battery value at the time of the call. If `before := GetBattery(s)` captures `30` and another call later changes the battery to `35`, `before` still holds `30`.
-
-```go
---8<-- "go-projects/scooter/get-battery.go"
-```
-
 ### Updating caller-owned data
 
 **Can a function with no return values update the caller’s struct?**
