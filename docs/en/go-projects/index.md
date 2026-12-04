@@ -7,6 +7,7 @@ Short Go concept notes and exercises with worked solutions.
 ## Concept notes
 
 - [Structs, pointers, and numeric results](struct-pointer-notes.md)
+- [Struct composition and slice operations](structs-and-slices.md)
 
 ## Pointers and slices
 
