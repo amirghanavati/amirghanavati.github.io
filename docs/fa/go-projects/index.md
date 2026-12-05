@@ -8,6 +8,7 @@ title: تمرین‌های Go Projects
 
 - [استراکت، پوینتر و نتیجهٔ عددی](struct-pointer-notes.md)
 - [ترکیب استراکت‌ها و کار با اسلایس](structs-and-slices.md)
+- [مپ‌ها، گیرندهٔ متد و وضعیت](maps-and-methods.md)
 
 ## پوینترها و اسلایس‌ها
 
