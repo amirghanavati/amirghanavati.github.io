@@ -264,3 +264,395 @@ func main() {
 	fmt.Println(student.Age) // 41
 }
 ```
+
+## ترکیب و تعبیه (Composition and Embedding)
+
+با ترکیب استراکت‌ها، هر بخش از داده را در نوع خودش تعریف می‌کنید و همان نوع را می‌توانید در چند استراکت به کار ببرید. برای مثال، یک کامپیوتر پردازنده، حافظه و فضای ذخیره‌سازی **دارد**. این رابطه را `has-a` می‌نامند.
+
+### ترکیب با فیلد نام‌دار
+
+در تعریف `CPU CPU`، بخش اول نام فیلد و بخش دوم نوع آن است. با `comp.CPU.Cores` صریحاً مشخص می‌کنید که تعداد هسته‌ها متعلق به پردازنده است. همین نوع `CPU` را می‌توانید در تعریف یک لپ‌تاپ یا سرور هم استفاده کنید.
+
+```go
+type CPU struct {
+	Cores int
+}
+
+type Memory struct {
+	CapacityGB int
+}
+
+type Storage struct {
+	CapacityGB int
+}
+
+type Computer struct {
+	CPU     CPU
+	Memory  Memory
+	Storage Storage
+}
+
+comp := Computer{
+	CPU:     CPU{Cores: 8},
+	Memory:  Memory{CapacityGB: 16},
+	Storage: Storage{CapacityGB: 500},
+}
+fmt.Println(comp.CPU.Cores)         // 8
+fmt.Println(comp.Memory.CapacityGB) // 16
+```
+
+### تعبیه و ارتقای فیلدها
+
+برای تعبیه، نوع را بدون نام جداگانه در استراکت بیرونی می‌نویسید. در مثال زیر، `Product` هم نوع فیلد تعبیه‌شده و هم نام ضمنی آن است. Go دسترسی به فیلدهای آن را از طریق استراکت بیرونی ممکن می‌کند (Field Promotion). به همین دلیل، `shirt.Price` و `shirt.Product.Price` به همان فیلد اشاره می‌کنند.
+
+```go
+type Product struct {
+	Name  string
+	Price int
+}
+
+type Clothing struct {
+	Product
+	Size string
+}
+
+shirt := Clothing{
+	Product: Product{Name: "Shirt", Price: 30_000},
+	Size:    "S",
+}
+shirt.Price = 35_000
+fmt.Println(shirt.Product.Price) // 35000
+```
+
+ارتقای فیلد برای دسترسی با نقطه است. هنگام ساخت یک مقدار با Struct Literal، کلید باید فیلد خود استراکت باشد. برای نمونه، `Clothing{Product: Product{Name: "Shirt"}}` معتبر است، اما `Clothing{Name: "Shirt"}` کامپایل نمی‌شود.
+
+### سایه‌اندازی فیلدها (Field Shadowing)
+
+اگر استراکت بیرونی فیلدی هم‌نام با یک فیلد ارتقایافته داشته باشد، دسترسی مستقیم به فیلد بیرونی می‌رسد. برای دسترسی به فیلد درونی، مسیر کامل را بنویسید.
+
+```go
+type BaseUser struct {
+	ID int
+}
+
+type AdminUser struct {
+	BaseUser
+	ID int
+}
+
+admin := AdminUser{BaseUser: BaseUser{ID: 10}, ID: 999}
+fmt.Println(admin.ID)          // 999
+fmt.Println(admin.BaseUser.ID) // 10
+```
+
+### تعبیه و سازگاری نوع‌ها
+
+`Clothing` نوع مستقلی است که یک `Product` درون خودش دارد. اگر تابعی مثل `printProduct` پارامتری از نوع `Product` بگیرد، مقدار درونی را با `printProduct(shirt.Product)` بفرستید. دسترسی مستقیم به فیلدها یا متدهای ارتقایافته، این دو نوع را قابل‌جایگزینی نمی‌کند. برای پذیرش نوع‌های متفاوت با رفتار مشترک، از اینترفیس استفاده می‌شود.
+
+| ویژگی | فیلد نام‌دار | فیلد تعبیه‌شده |
+| --- | --- | --- |
+| اعلان فیلد | <bdi dir="ltr"><code>CPU CPU</code></bdi> | <bdi dir="ltr"><code>Product</code></bdi> |
+| دسترسی | <bdi dir="ltr"><code>comp.CPU.Cores</code></bdi> | <bdi dir="ltr"><code>shirt.Price</code></bdi> یا <bdi dir="ltr"><code>shirt.Product.Price</code></bdi> |
+| کاربرد | مشخص نگه داشتن مرز هر مؤلفه | در دسترس قرار دادن فیلدها یا متدهای ارتقایافته روی نوع بیرونی |
+
+## متدها (Methods)
+
+متد رفتاری را به یک نوع اضافه می‌کند. در اعلان `func (s Student) FullName() string`، بخش `(s Student)` دریافت‌کننده (Receiver) است و قبل از نام متد می‌آید. داخل متد از `s` به فیلدها دسترسی دارید. برای فراخوانی هم می‌نویسید `student.FullName()`.
+
+### دریافت‌کنندهٔ مقداری و پوینتری
+
+- **دریافت‌کنندهٔ مقداری (Value Receiver)** مثل `(s Student)` کپی استراکت را می‌گیرد. انتساب به فیلدی مثل `s.Age` فقط همان کپی را تغییر می‌دهد.
+- **دریافت‌کنندهٔ پوینتری (Pointer Receiver)** مثل `(s *Student)` کپی آدرس را می‌گیرد. انتساب به `s.Age` از طریق همان آدرس، فیلد استراکت اصلی را تغییر می‌دهد.
+
+در مثال زیر، `FullName` فقط فیلدها را می‌خواند، `WithAge` نسخه‌ای با سن تازه برمی‌گرداند و `SetAge` سن خود دانشجو را تغییر می‌دهد.
+
+```go
+package main
+
+import "fmt"
+
+type Student struct {
+	FirstName string
+	LastName  string
+	Age       int
+	Major     string
+}
+
+func (s Student) FullName() string {
+	return s.FirstName + " " + s.LastName
+}
+
+func (s Student) WithAge(age int) Student {
+	s.Age = age
+	return s
+}
+
+func (s *Student) SetAge(age int) {
+	s.Age = age
+}
+
+func main() {
+	student := Student{FirstName: "Jane", LastName: "Smith", Age: 20}
+	fmt.Println(student.FullName()) // Jane Smith
+
+	updated := student.WithAge(21)
+	fmt.Println(student.Age, updated.Age) // 20 21
+
+	student.SetAge(22)
+	fmt.Println(student.Age) // 22
+}
+```
+
+چون متغیر `student` آدرس‌پذیر است، Go فراخوانی `student.SetAge(22)` را به‌صورت `(&student).SetAge(22)` انجام می‌دهد.
+
+### انتخاب دریافت‌کننده
+
+- برای تغییر مقدار اصلی، دریافت‌کنندهٔ پوینتری انتخاب کنید.
+- برای استراکت بزرگ، دریافت‌کنندهٔ پوینتری از کپی کامل در هر فراخوانی جلوگیری می‌کند.
+- برای نوع کوچک، وقتی متد فقط مقدار را می‌خواند یا یک نسخهٔ جدید برمی‌گرداند، دریافت‌کنندهٔ مقداری مناسب است.
+
+اگر نوعی برای تغییر فیلدهایش به دریافت‌کنندهٔ پوینتری نیاز دارد، یکدست نگه‌داشتن دریافت‌کننده‌های آن نوع معمولاً انتخاب خوبی است.
+
+## اینترفیس‌ها (Interfaces)
+
+اینترفیس رفتار موردنیاز یک تابع را مشخص می‌کند. در اعلان `type MusicPlayer interface`، امضای متدهای `Play()` و `Stop()` را می‌نویسید. هر نوعی که هر دو متد را با همان امضا داشته باشد، به‌صورت ضمنی (Implicit) اینترفیس را پیاده‌سازی می‌کند.
+
+```go
+type MusicPlayer interface {
+	Play()
+	Stop()
+}
+
+type Phone struct{ Model string }
+
+func (p Phone) Play() { fmt.Println(p.Model, "is playing music") }
+func (p Phone) Stop() { fmt.Println(p.Model, "stopped the music") }
+
+type Car struct{ Brand string }
+
+func (c Car) Play() { fmt.Println(c.Brand, "audio is playing music") }
+func (c Car) Stop() { fmt.Println(c.Brand, "audio stopped the music") }
+
+func startMusic(player MusicPlayer) {
+	player.Play()
+}
+
+func main() {
+	startMusic(Phone{Model: "Pixel"}) // Pixel is playing music
+	startMusic(Car{Brand: "Volvo"})   // Volvo audio is playing music
+}
+```
+
+`startMusic` برای هر دو دستگاه یک فراخوانی می‌نویسد و Go متد `Play` مربوط به نوع واقعی مقدار را اجرا می‌کند. به این رفتار **چندریختی (Polymorphism)** می‌گویند. امضای تابع به `MusicPlayer` وابسته است، پس حتی اگر تابع فقط `Play` را صدا بزند، هر ورودی باید `Stop` را هم داشته باشد.
+
+### دریافت‌کننده و مجموعهٔ متدها
+
+برای سازگاری با اینترفیس، Go **مجموعهٔ متدها (Method Set)** را بررسی می‌کند. متدی با دریافت‌کنندهٔ مقداری `T` در مجموعهٔ متدهای هر دو نوع `T` و `*T` قرار دارد. متدی با دریافت‌کنندهٔ پوینتری `*T` فقط در مجموعهٔ متدهای `*T` قرار دارد.
+
+```go
+type Incrementer interface {
+	Increment()
+}
+
+type Counter struct{ count int }
+
+func (c *Counter) Increment() {
+	c.count++
+}
+
+func main() {
+	var counter Counter
+	var inc Incrementer = &counter
+	inc.Increment()
+	fmt.Println(counter.count) // 1
+}
+```
+
+برای متغیر آدرس‌پذیر `counter`، فراخوانی مستقیم `counter.Increment()` مجاز است و Go آدرس را هنگام فراخوانی می‌گیرد. موقع انتساب به اینترفیس این تبدیل انجام نمی‌شود. چون `Increment` دریافت‌کنندهٔ پوینتری دارد، باید `&counter` را به `inc` اختصاص دهید.
+
+### ترکیب اینترفیس‌ها
+
+با تعبیهٔ اینترفیس‌های کوچک، می‌توانید قراردادی بسازید که همهٔ رفتارهای آن‌ها را بخواهد. در این مثال، `ReadWriter` هر دو متد را لازم دارد. این سه نوع برای همین مثال تعریف شده‌اند.
+
+```go
+type Reader interface {
+	Read() string
+}
+
+type Writer interface {
+	Write(data string)
+}
+
+type ReadWriter interface {
+	Reader
+	Writer
+}
+```
+
+برای اینترفیس تک‌متدی، معمولاً نامی متناسب با رفتار آن انتخاب می‌شود، مثل `Reader` برای `Read` و `Writer` برای `Write`.
+
+### سفارشی‌سازی چاپ با `fmt.Stringer`
+
+اینترفیس `fmt.Stringer` یک متد با امضای `String() string` دارد. وقتی آن را برای یک نوع تعریف کنید، `fmt.Println` از متن برگشتی متد برای نمایش مقدار استفاده می‌کند.
+
+```go
+type Track struct {
+	Title  string
+	Artist string
+}
+
+func (t Track) String() string {
+	return fmt.Sprintf("%q from %s", t.Title, t.Artist)
+}
+
+func main() {
+	track := Track{Title: "Gol-e Yakh", Artist: "Kourosh Yaghmaei"}
+	fmt.Println(track) // "Gol-e Yakh" from Kourosh Yaghmaei
+}
+```
+
+### اینترفیس خالی و `any`
+
+`any` نام مستعار `interface{}` است. این اینترفیس هیچ متدی نمی‌خواهد، پس می‌توانید مقداری از هر نوع به آن اختصاص دهید. وقتی اینترفیس مقداری را نگه می‌دارد، نوع واقعی آن (Dynamic Type) و خود مقدار (Dynamic Value) همچنان در دسترس Go هستند. `%T` نوع واقعی و `%v` مقدار را چاپ می‌کند.
+
+```go
+func describe(value any) {
+	fmt.Printf("%T: %v\n", value, value)
+}
+
+func main() {
+	describe(42)      // int: 42
+	describe("Hello") // string: Hello
+}
+```
+
+## بررسی و انتخاب نوع (Type Assertion and Type Switch)
+
+نوع ایستای یک متغیر `any` در زمان کامپایل همان اینترفیس است. برای انجام عملیاتی که به نوع واقعی مقدار نیاز دارد، مثل جمع روی `int`، می‌توانید آن نوع را در زمان اجرا بررسی کنید.
+
+### بررسی یک نوع (Type Assertion)
+
+عبارت `value.(T)` مقدار داخل اینترفیس را با نوع `T` در اختیار شما می‌گذارد. اگر `T` یک نوع مشخص باشد، نوع واقعی مقدار باید دقیقاً `T` باشد. اگر `T` یک اینترفیس باشد، نوع واقعی باید متدهای آن اینترفیس را پیاده‌سازی کند.
+
+شکل تک‌خروجی در صورت عدم تطابق یا اگر خود اینترفیس `nil` باشد، باعث `panic` می‌شود. وقتی ورودی می‌تواند چند نوع داشته باشد، از شکل دوخروجی یا *comma-ok* استفاده کنید. در صورت شکست، `ok` برابر `false` است و خروجی اول مقدار صفر نوع `T` را می‌گیرد.
+
+```go
+var value any = "Hello, Go!"
+text := value.(string)
+fmt.Println(text) // Hello, Go!
+
+number, ok := value.(int)
+fmt.Println(number, ok) // 0 false
+```
+
+همین الگو برای بررسی یک رفتار اختیاری هم کاربرد دارد. این تابع فقط وقتی `String()` را فراخوانی می‌کند که مقدار ورودی اینترفیس `fmt.Stringer` را پیاده‌سازی کرده باشد.
+
+```go
+func printIfStringer(value any) {
+	if s, ok := value.(fmt.Stringer); ok {
+		fmt.Println(s.String())
+	}
+}
+```
+
+### انتخاب میان چند نوع (Type Switch)
+
+اگر برای چند نوع مسیرهای متفاوت دارید، از `switch v := value.(type)` استفاده کنید. در شاخه‌ای که یک نوع مشخص دارد، `v` از همان نوع است. در شاخهٔ چندنوعی، `case nil` و `default`، نوع ایستای `v` همان نوع اینترفیس ورودی است که در این مثال `any` است.
+
+```go
+func process(value any) {
+	switch v := value.(type) {
+	case nil:
+		fmt.Println("No value")
+	case int:
+		fmt.Printf("Integer: %d\n", v)
+	case string:
+		fmt.Printf("Text: %s\n", v)
+	case bool:
+		fmt.Printf("Boolean: %t\n", v)
+	case int32, int64:
+		fmt.Println("Another integer type:", v)
+	default:
+		fmt.Printf("Unhandled type %T: %v\n", v, v)
+	}
+}
+```
+
+`case nil` زمانی اجرا می‌شود که خود اینترفیس `nil` باشد. برای نمونه، `process((*int)(nil))` به شاخهٔ `default` می‌رود، چون اینترفیس نوع واقعی `*int` را دارد، حتی اگر مقدار پوینتر `nil` باشد.
+
+### تفاوت Type و Kind
+
+در پکیج `reflect`، نوع (Type) هویت دقیق یک نوع را مشخص می‌کند و `Kind` دستهٔ زیربنایی آن را نشان می‌دهد. برای مثال، `UserID` و `int` دو نوع مجزا هستند که هر دو `reflect.Int` دارند. دستهٔ `int32` هم `reflect.Int32` است.
+
+```go
+type UserID int
+
+func main() {
+	for _, value := range []any{UserID(101), int(101), int32(101)} {
+		fmt.Printf("%T → %s\n", value, reflect.TypeOf(value).Kind())
+	}
+}
+```
+
+```text
+main.UserID → int
+int → int
+int32 → int32
+```
+
+در Type Switch، شاخهٔ `case int` فقط نوع واقعی `int` را می‌گیرد. برای پردازش `UserID`، شاخهٔ `case UserID` را اضافه کنید.
+
+## تعریف نوع و نام مستعار (Type Definition and Type Alias)
+
+### تعریف نوع جدید (Type Definition)
+
+`type T U` نوع جدیدی به نام `T` با همان نوع زیربنایی `U` می‌سازد. برای مثال، `UserID` نوع زیربنایی `int` را دارد، اما کامپایلر این دو را نوع‌های جداگانه می‌داند. این تمایز کمک می‌کند یک متغیر `int` را سهواً به تابعی که شناسهٔ کاربر می‌خواهد ارسال نکنید. برای جابه‌جایی بین این دو نوع، از تبدیل صریح مثل `int(id)` یا `UserID(num)` استفاده کنید.
+
+می‌توانید در همان پکیجی که `UserID` را تعریف کرده‌اید، برای آن متد بنویسید. در این مثال، `IsValid` بررسی می‌کند که شناسه مثبت باشد.
+
+```go
+package main
+
+import "fmt"
+
+type UserID int
+
+func (id UserID) IsValid() bool {
+	return id > 0
+}
+
+func main() {
+	var id UserID = 101
+	num := int(id)
+	// num = id // Compile error: UserID and int are distinct types.
+	fmt.Printf("%T, %T\n", id, num) // main.UserID, int
+	fmt.Println(id.IsValid())      // true
+}
+```
+
+### تعریف نام مستعار (Type Alias)
+
+در اعلان `type T = U`، علامت `=` یعنی `T` نام دیگری برای همان نوع `U` است. در این مثال، `Temperature` مفهوم متغیر را روشن‌تر می‌کند و مقدار آن مستقیماً به متغیری از نوع `float64` قابل انتساب است.
+
+```go
+package main
+
+import "fmt"
+
+type Temperature = float64
+
+func main() {
+	var temp Temperature = 25.5
+	var value float64 = temp
+	fmt.Printf("%T: %g\n", temp, value) // float64: 25.5
+}
+```
+
+یک نام مستعار مجموعهٔ متدهای همان نوع اصلی را دارد. برای مثال، `Temperature` همان `float64` داخلی است و نمی‌توانید برای آن متد جدید تعریف کنید. هنگام تغییر نام یک نوع نیز می‌توانید نام قدیمی را با `type OldName = NewName` حفظ کنید تا کدهای قبلی همچنان کار کنند.
+
+| ویژگی | تعریف نوع | نام مستعار |
+| --- | --- | --- |
+| اعلان | `type T U` | `type T = U` |
+| هویت نوع | نوعی مجزا با همان نوع زیربنایی | دو نام برای همان نوع |
+| انتساب در مثال‌های بالا | بین `UserID` و `int` نیاز به تبدیل صریح دارد | بین `Temperature` و `float64` مستقیم است |
+| کاربرد | ساخت نوع مستقل با معنای مشخص و متدهای مخصوص آن | حفظ سازگاری هنگام تغییر نام یا خواناتر کردن نام نوع |

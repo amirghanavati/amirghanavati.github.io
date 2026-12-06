@@ -264,3 +264,395 @@ func main() {
 	fmt.Println(student.Age) // 41
 }
 ```
+
+## Composition and embedding
+
+Compose structs to give each part of your data its own type and reuse that type in different structs. For example, a computer has a CPU, memory, and storage. This is a `has-a` relationship.
+
+### Composition with named fields
+
+In `CPU CPU`, the first part is the field name and the second is its type. The selector `comp.CPU.Cores` makes it clear that the core count belongs to the CPU. You can use the same `CPU` type in a laptop or server struct.
+
+```go
+type CPU struct {
+	Cores int
+}
+
+type Memory struct {
+	CapacityGB int
+}
+
+type Storage struct {
+	CapacityGB int
+}
+
+type Computer struct {
+	CPU     CPU
+	Memory  Memory
+	Storage Storage
+}
+
+comp := Computer{
+	CPU:     CPU{Cores: 8},
+	Memory:  Memory{CapacityGB: 16},
+	Storage: Storage{CapacityGB: 500},
+}
+fmt.Println(comp.CPU.Cores)         // 8
+fmt.Println(comp.Memory.CapacityGB) // 16
+```
+
+### Embedding and field promotion
+
+To embed a field, write its type without a separate name in the outer struct. Here, `Product` is both the field's type and its implicit name. Go lets you access its fields through the outer struct, a feature called field promotion. Both `shirt.Price` and `shirt.Product.Price` refer to the same field.
+
+```go
+type Product struct {
+	Name  string
+	Price int
+}
+
+type Clothing struct {
+	Product
+	Size string
+}
+
+shirt := Clothing{
+	Product: Product{Name: "Shirt", Price: 30_000},
+	Size:    "S",
+}
+shirt.Price = 35_000
+fmt.Println(shirt.Product.Price) // 35000
+```
+
+Field promotion applies to dot selectors. A keyed struct literal requires a field declared on the struct itself. For example, `Clothing{Product: Product{Name: "Shirt"}}` is valid, while `Clothing{Name: "Shirt"}` fails to compile.
+
+### Field shadowing
+
+If the outer struct declares a field with the same name as a promoted field, the direct selector resolves to the outer field. Use the full path to access the inner field.
+
+```go
+type BaseUser struct {
+	ID int
+}
+
+type AdminUser struct {
+	BaseUser
+	ID int
+}
+
+admin := AdminUser{BaseUser: BaseUser{ID: 10}, ID: 999}
+fmt.Println(admin.ID)          // 999
+fmt.Println(admin.BaseUser.ID) // 10
+```
+
+### Embedding and type compatibility
+
+`Clothing` is a distinct type that contains a `Product`. If a function such as `printProduct` takes a `Product`, pass the inner value with `printProduct(shirt.Product)`. Access to promoted fields or methods does not make the two types interchangeable. Use an interface to accept different types with shared behavior.
+
+| Feature | Named field | Embedded field |
+| --- | --- | --- |
+| Declaration | `CPU CPU` | `Product` |
+| Access | `comp.CPU.Cores` | `shirt.Price` or `shirt.Product.Price` |
+| Use | Keep component boundaries explicit | Make promoted fields or methods available on the outer type |
+
+## Methods
+
+A method adds behavior to a type. In the declaration `func (s Student) FullName() string`, the receiver `(s Student)` comes before the method name. Inside the method, use `s` to access the fields. Call it with `student.FullName()`.
+
+### Value and pointer receivers
+
+- A **value receiver** such as `(s Student)` receives a copy of the struct. Assigning to a field such as `s.Age` updates that copy.
+- A **pointer receiver** such as `(s *Student)` receives a copy of the address. Assigning to `s.Age` through that address updates the field on the original struct.
+
+In the example, `FullName` reads the fields, `WithAge` returns a copy with a new age, and `SetAge` updates the original student's age.
+
+```go
+package main
+
+import "fmt"
+
+type Student struct {
+	FirstName string
+	LastName  string
+	Age       int
+	Major     string
+}
+
+func (s Student) FullName() string {
+	return s.FirstName + " " + s.LastName
+}
+
+func (s Student) WithAge(age int) Student {
+	s.Age = age
+	return s
+}
+
+func (s *Student) SetAge(age int) {
+	s.Age = age
+}
+
+func main() {
+	student := Student{FirstName: "Jane", LastName: "Smith", Age: 20}
+	fmt.Println(student.FullName()) // Jane Smith
+
+	updated := student.WithAge(21)
+	fmt.Println(student.Age, updated.Age) // 20 21
+
+	student.SetAge(22)
+	fmt.Println(student.Age) // 22
+}
+```
+
+Because the variable `student` is addressable, Go treats `student.SetAge(22)` as `(&student).SetAge(22)`.
+
+### Choosing a receiver
+
+- Use a pointer receiver when the method needs to update the original value.
+- For a large struct, a pointer receiver avoids copying the whole struct on every call.
+- For a small type, a value receiver works well when the method reads the value or returns an updated copy.
+
+If a type needs pointer receivers to update its fields, using them consistently across that type's methods is usually a good default.
+
+## Interfaces
+
+An interface specifies the behavior a function needs. In `type MusicPlayer interface`, you declare the method signatures `Play()` and `Stop()`. Any type with both methods and matching signatures satisfies the interface implicitly.
+
+```go
+type MusicPlayer interface {
+	Play()
+	Stop()
+}
+
+type Phone struct{ Model string }
+
+func (p Phone) Play() { fmt.Println(p.Model, "is playing music") }
+func (p Phone) Stop() { fmt.Println(p.Model, "stopped the music") }
+
+type Car struct{ Brand string }
+
+func (c Car) Play() { fmt.Println(c.Brand, "audio is playing music") }
+func (c Car) Stop() { fmt.Println(c.Brand, "audio stopped the music") }
+
+func startMusic(player MusicPlayer) {
+	player.Play()
+}
+
+func main() {
+	startMusic(Phone{Model: "Pixel"}) // Pixel is playing music
+	startMusic(Car{Brand: "Volvo"})   // Volvo audio is playing music
+}
+```
+
+`startMusic` makes the same call for both devices, and Go runs the `Play` method of the concrete type. This is **polymorphism**. The function takes a `MusicPlayer`, so each argument must also have `Stop`, even though the function only calls `Play`.
+
+### Receivers and method sets
+
+Go checks the **method set** to determine whether a type satisfies an interface. A method with a value receiver `T` belongs to the method sets of both `T` and `*T`. A method with a pointer receiver `*T` belongs only to the method set of `*T`.
+
+```go
+type Incrementer interface {
+	Increment()
+}
+
+type Counter struct{ count int }
+
+func (c *Counter) Increment() {
+	c.count++
+}
+
+func main() {
+	var counter Counter
+	var inc Incrementer = &counter
+	inc.Increment()
+	fmt.Println(counter.count) // 1
+}
+```
+
+You can call `counter.Increment()` directly because `counter` is addressable and Go takes its address for the call. Interface assignment does not perform that conversion. Since `Increment` has a pointer receiver, assign `&counter` to `inc`.
+
+### Composing interfaces
+
+Embed small interfaces to build a contract that requires all of their behavior. Here, `ReadWriter` requires both methods. These three types are defined for this example.
+
+```go
+type Reader interface {
+	Read() string
+}
+
+type Writer interface {
+	Write(data string)
+}
+
+type ReadWriter interface {
+	Reader
+	Writer
+}
+```
+
+Single-method interfaces are often named after their behavior, such as `Reader` for `Read` and `Writer` for `Write`.
+
+### Customizing output with `fmt.Stringer`
+
+The `fmt.Stringer` interface has one method, `String() string`. When a type defines that method, `fmt.Println` uses the returned text to display its value.
+
+```go
+type Track struct {
+	Title  string
+	Artist string
+}
+
+func (t Track) String() string {
+	return fmt.Sprintf("%q from %s", t.Title, t.Artist)
+}
+
+func main() {
+	track := Track{Title: "Gol-e Yakh", Artist: "Kourosh Yaghmaei"}
+	fmt.Println(track) // "Gol-e Yakh" from Kourosh Yaghmaei
+}
+```
+
+### The empty interface and `any`
+
+`any` is an alias for `interface{}`. The empty interface requires no methods, so it can hold a value of any type. When an interface holds a value, Go retains its concrete type (the dynamic type) and the value itself (the dynamic value). `%T` prints the dynamic type and `%v` prints the value.
+
+```go
+func describe(value any) {
+	fmt.Printf("%T: %v\n", value, value)
+}
+
+func main() {
+	describe(42)      // int: 42
+	describe("Hello") // string: Hello
+}
+```
+
+## Type assertions and type switches
+
+The static type of an `any` variable is the interface type. For operations that need the stored value's concrete type, such as adding an `int`, you can check its dynamic type at run time.
+
+### Checking one type with a type assertion
+
+The expression `value.(T)` gives you the value stored in the interface as type `T`. If `T` is a concrete type, the dynamic type must match it exactly. If `T` is an interface, the dynamic type must implement that interface's methods.
+
+The single-result form panics if the assertion fails or the interface itself is `nil`. Use the two-result form, known as *comma-ok*, when the input can have several types. On failure, `ok` is `false` and the first result is the zero value of `T`.
+
+```go
+var value any = "Hello, Go!"
+text := value.(string)
+fmt.Println(text) // Hello, Go!
+
+number, ok := value.(int)
+fmt.Println(number, ok) // 0 false
+```
+
+The same pattern can check for optional behavior. This function calls `String()` only if the input implements `fmt.Stringer`.
+
+```go
+func printIfStringer(value any) {
+	if s, ok := value.(fmt.Stringer); ok {
+		fmt.Println(s.String())
+	}
+}
+```
+
+### Handling several types with a type switch
+
+Use `switch v := value.(type)` when different types need different handling. In a case that lists one type, `v` has that type. In a multi-type case, `case nil`, or `default`, the static type of `v` is the input's interface type, which is `any` in this example.
+
+```go
+func process(value any) {
+	switch v := value.(type) {
+	case nil:
+		fmt.Println("No value")
+	case int:
+		fmt.Printf("Integer: %d\n", v)
+	case string:
+		fmt.Printf("Text: %s\n", v)
+	case bool:
+		fmt.Printf("Boolean: %t\n", v)
+	case int32, int64:
+		fmt.Println("Another integer type:", v)
+	default:
+		fmt.Printf("Unhandled type %T: %v\n", v, v)
+	}
+}
+```
+
+`case nil` runs when the interface itself is `nil`. For example, `process((*int)(nil))` takes the `default` branch because the interface has the dynamic type `*int`, even though the pointer value is `nil`.
+
+### Type and Kind
+
+In the `reflect` package, Type identifies the exact type and `Kind` describes its underlying category. For example, `UserID` and `int` are distinct types that both have kind `reflect.Int`. The kind of `int32` is `reflect.Int32`.
+
+```go
+type UserID int
+
+func main() {
+	for _, value := range []any{UserID(101), int(101), int32(101)} {
+		fmt.Printf("%T → %s\n", value, reflect.TypeOf(value).Kind())
+	}
+}
+```
+
+```text
+main.UserID → int
+int → int
+int32 → int32
+```
+
+In a type switch, `case int` matches the dynamic type `int`. Add `case UserID` to handle `UserID` values.
+
+## Type definitions and aliases
+
+### Defining a new type
+
+`type T U` creates a distinct type named `T` with the same underlying type as `U`. For example, `UserID` has the underlying type `int`, but the compiler treats them as separate types. This helps prevent accidentally passing an `int` variable to a function that expects a user ID. To move between these two types, use an explicit conversion such as `int(id)` or `UserID(num)`.
+
+You can declare methods on `UserID` in the package that defines it. In this example, `IsValid` checks that the ID is positive.
+
+```go
+package main
+
+import "fmt"
+
+type UserID int
+
+func (id UserID) IsValid() bool {
+	return id > 0
+}
+
+func main() {
+	var id UserID = 101
+	num := int(id)
+	// num = id // Compile error: UserID and int are distinct types.
+	fmt.Printf("%T, %T\n", id, num) // main.UserID, int
+	fmt.Println(id.IsValid())      // true
+}
+```
+
+### Declaring a type alias
+
+In `type T = U`, the `=` means that `T` is another name for the same type `U`. Here, `Temperature` makes the variable's purpose clearer, and its value is directly assignable to a `float64` variable.
+
+```go
+package main
+
+import "fmt"
+
+type Temperature = float64
+
+func main() {
+	var temp Temperature = 25.5
+	var value float64 = temp
+	fmt.Printf("%T: %g\n", temp, value) // float64: 25.5
+}
+```
+
+An alias shares the original type's method set. For example, `Temperature` is the built-in type `float64`, so you cannot declare new methods on it. When renaming a type, you can also keep the old name with `type OldName = NewName` so existing code continues to work.
+
+| Feature | Type definition | Type alias |
+| --- | --- | --- |
+| Declaration | `type T U` | `type T = U` |
+| Type identity | A distinct type with the same underlying type | Two names for the same type |
+| Assignment in the examples | Explicit conversion between `UserID` and `int` | Direct assignment between `Temperature` and `float64` |
+| Use | Create a distinct type with a specific meaning and its own methods | Preserve compatibility during a rename or use a clearer type name |
