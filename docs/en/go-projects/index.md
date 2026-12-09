@@ -9,6 +9,7 @@ Short Go concept notes and exercises with worked solutions.
 - [Structs, pointers, and numeric results](struct-pointer-notes.md)
 - [Struct composition and slice operations](structs-and-slices.md)
 - [Maps, method receivers, and state](maps-and-methods.md)
+- [Concurrent batch processing](concurrent-batches.md)
 
 ## Pointers and slices
 
