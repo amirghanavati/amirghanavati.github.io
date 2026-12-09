@@ -65,6 +65,7 @@ nav = [
       "en/go-projects/structs-and-slices.md",
       "en/go-projects/maps-and-methods.md",
       "en/go-projects/concurrent-batches.md",
+      "en/go-projects/atomic-counters.md",
       "en/go-projects/add-element.md",
       "en/go-projects/find-min.md",
       "en/go-projects/reverse-slice.md",
@@ -78,6 +79,7 @@ nav = [
       "fa/go-projects/structs-and-slices.md",
       "fa/go-projects/maps-and-methods.md",
       "fa/go-projects/concurrent-batches.md",
+      "fa/go-projects/atomic-counters.md",
       "fa/go-projects/add-element.md",
       "fa/go-projects/find-min.md",
       "fa/go-projects/reverse-slice.md",
@@ -110,6 +112,7 @@ go-projects = "done"
 "go-projects/structs-and-slices" = "done"
 "go-projects/maps-and-methods" = "done"
 "go-projects/concurrent-batches" = "done"
+"go-projects/atomic-counters" = "done"
 "go-projects/add-element" = "done"
 "go-projects/find-min" = "done"
 "go-projects/reverse-slice" = "done"

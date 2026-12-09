@@ -10,6 +10,7 @@ title: تمرین‌های Go Projects
 - [ترکیب استراکت‌ها و کار با اسلایس](structs-and-slices.md)
 - [مپ‌ها، گیرندهٔ متد و وضعیت](maps-and-methods.md)
 - [پردازش هم‌روند دسته‌ای](concurrent-batches.md)
+- [شمارنده‌های اتمیک برای آمار هم‌روند](atomic-counters.md)
 
 ## پوینترها و اسلایس‌ها
 

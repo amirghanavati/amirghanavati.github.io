@@ -10,6 +10,7 @@ Short Go concept notes and exercises with worked solutions.
 - [Struct composition and slice operations](structs-and-slices.md)
 - [Maps, method receivers, and state](maps-and-methods.md)
 - [Concurrent batch processing](concurrent-batches.md)
+- [Atomic counters for concurrent metrics](atomic-counters.md)
 
 ## Pointers and slices
 
