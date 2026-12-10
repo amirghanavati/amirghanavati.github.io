@@ -11,6 +11,7 @@ Short Go concept notes and exercises with worked solutions.
 - [Maps, method receivers, and state](maps-and-methods.md)
 - [Concurrent batch processing](concurrent-batches.md)
 - [Atomic counters for concurrent metrics](atomic-counters.md)
+- [Concurrent purchases with a mutex](inventory-mutex.md)
 
 ## Pointers and slices
 

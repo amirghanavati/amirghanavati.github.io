@@ -11,6 +11,7 @@ title: تمرین‌های Go Projects
 - [مپ‌ها، گیرندهٔ متد و وضعیت](maps-and-methods.md)
 - [پردازش هم‌روند دسته‌ای](concurrent-batches.md)
 - [شمارنده‌های اتمیک برای آمار هم‌روند](atomic-counters.md)
+- [خرید هم‌روند با Mutex](inventory-mutex.md)
 
 ## پوینترها و اسلایس‌ها
 
