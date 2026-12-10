@@ -16,6 +16,21 @@ title: خرید هم‌روند با Mutex
 
 `GetStock` دوباره برای گرفتن همان Mutex منتظر می‌ماند. تا وقتی آن فراخوانی برنگشته، `defer` در `Purchase` هم قفل را آزاد نمی‌کند. داخل بخشی که قفل را گرفته، مقدار را مستقیم از مپ بخوان. [مستندات Mutex.Lock](https://pkg.go.dev/sync#Mutex.Lock)
 
+### خواندن هم‌زمان موجودی { #concurrent-stock-reads }
+
+**دو فراخوانی `GetStock` چطور هم‌زمان موجودی یک انبار را می‌خوانند؟**
+
+با `sync.Mutex` خواندن‌ها نوبتی انجام می‌شوند. در نسخهٔ خواندن و نوشتن، فیلد را `mu sync.RWMutex` تعریف کن و در `GetStock` از `RLock` و `RUnlock` استفاده کن. چند فراخوانی می‌توانند هم‌زمان قفل خواندن داشته باشند. `AddStock` و `Purchase` روی همان فیلد از `Lock` و `Unlock` استفاده می‌کنند. نویسنده منتظر پایان خواندن‌های فعال می‌ماند و تا وقتی قفل نوشتن را دارد، خواننده‌ها منتظر می‌مانند. [مستندات RWMutex در Go](https://pkg.go.dev/sync#RWMutex)
+
+```go
+func (i *Inventory) GetStock(item string) int {
+	i.mu.RLock()
+	defer i.mu.RUnlock()
+
+	return i.items[item]
+}
+```
+
 ## قواعد خرید
 
 ### بررسی و کاهش زیر یک قفل { #check-and-decrement }

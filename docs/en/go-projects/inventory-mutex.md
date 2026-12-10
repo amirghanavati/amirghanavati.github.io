@@ -16,6 +16,21 @@ Another goroutine may be updating the same Go map. Guard every access to the sha
 
 `GetStock` would try to acquire the same mutex and block. The deferred unlock in `Purchase` cannot run until that call returns. Read the map directly inside the locked section. [Go documentation for Mutex.Lock](https://pkg.go.dev/sync#Mutex.Lock)
 
+### Concurrent stock reads { #concurrent-stock-reads }
+
+**How can two `GetStock` calls read the same inventory at the same time?**
+
+A `sync.Mutex` makes them take turns. In the read-write version, declare the field as `mu sync.RWMutex` and use `RLock` and `RUnlock` in `GetStock`. Multiple callers can hold read locks at once. `AddStock` and `Purchase` use `Lock` and `Unlock` on the same field. A writer waits for the active readers, and readers wait while a writer holds the lock. [Go documentation for RWMutex](https://pkg.go.dev/sync#RWMutex)
+
+```go
+func (i *Inventory) GetStock(item string) int {
+	i.mu.RLock()
+	defer i.mu.RUnlock()
+
+	return i.items[item]
+}
+```
+
 ## Purchase rules
 
 ### Checking and decrementing under one lock { #check-and-decrement }
