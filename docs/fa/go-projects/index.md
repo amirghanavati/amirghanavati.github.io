@@ -12,6 +12,7 @@ title: تمرین‌های Go Projects
 - [پردازش هم‌روند دسته‌ای](concurrent-batches.md)
 - [شمارنده‌های اتمیک برای آمار هم‌روند](atomic-counters.md)
 - [خرید هم‌روند با Mutex](inventory-mutex.md)
+- [اولین پاسخ با select و مهلت انتظار](select-timeout.md)
 
 ## پوینترها و اسلایس‌ها
 

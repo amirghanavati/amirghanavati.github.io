@@ -67,6 +67,7 @@ nav = [
       "en/go-projects/concurrent-batches.md",
       "en/go-projects/atomic-counters.md",
       "en/go-projects/inventory-mutex.md",
+      "en/go-projects/select-timeout.md",
       "en/go-projects/add-element.md",
       "en/go-projects/find-min.md",
       "en/go-projects/reverse-slice.md",
@@ -82,6 +83,7 @@ nav = [
       "fa/go-projects/concurrent-batches.md",
       "fa/go-projects/atomic-counters.md",
       "fa/go-projects/inventory-mutex.md",
+      "fa/go-projects/select-timeout.md",
       "fa/go-projects/add-element.md",
       "fa/go-projects/find-min.md",
       "fa/go-projects/reverse-slice.md",
@@ -116,6 +118,7 @@ go-projects = "done"
 "go-projects/concurrent-batches" = "done"
 "go-projects/atomic-counters" = "done"
 "go-projects/inventory-mutex" = "done"
+"go-projects/select-timeout" = "done"
 "go-projects/add-element" = "done"
 "go-projects/find-min" = "done"
 "go-projects/reverse-slice" = "done"

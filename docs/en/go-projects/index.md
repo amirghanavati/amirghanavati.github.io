@@ -12,6 +12,7 @@ Short Go concept notes and exercises with worked solutions.
 - [Concurrent batch processing](concurrent-batches.md)
 - [Atomic counters for concurrent metrics](atomic-counters.md)
 - [Concurrent purchases with a mutex](inventory-mutex.md)
+- [First reply with select and a timeout](select-timeout.md)
 
 ## Pointers and slices
 
