@@ -13,6 +13,7 @@ title: تمرین‌های Go Projects
 - [شمارنده‌های اتمیک برای آمار هم‌روند](atomic-counters.md)
 - [خرید هم‌روند با Mutex](inventory-mutex.md)
 - [اولین پاسخ با select و مهلت انتظار](select-timeout.md)
+- [اعتبارسنجی برداشت و مدیریت خطا](withdrawal-errors.md)
 
 ## پوینترها و اسلایس‌ها
 
