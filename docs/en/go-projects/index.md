@@ -14,6 +14,7 @@ Short Go concept notes and exercises with worked solutions.
 - [Concurrent purchases with a mutex](inventory-mutex.md)
 - [First reply with select and a timeout](select-timeout.md)
 - [Withdrawal validation and errors](withdrawal-errors.md)
+- [Converting panics to errors with SafeExecutor](safe-executor.md)
 
 ## Pointers and slices
 

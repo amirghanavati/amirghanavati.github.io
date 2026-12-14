@@ -14,6 +14,7 @@ title: تمرین‌های Go Projects
 - [خرید هم‌روند با Mutex](inventory-mutex.md)
 - [اولین پاسخ با select و مهلت انتظار](select-timeout.md)
 - [اعتبارسنجی برداشت و مدیریت خطا](withdrawal-errors.md)
+- [تبدیل پنیک به خطا با SafeExecutor](safe-executor.md)
 
 ## پوینترها و اسلایس‌ها
 

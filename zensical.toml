@@ -69,6 +69,7 @@ nav = [
       "en/go-projects/inventory-mutex.md",
       "en/go-projects/select-timeout.md",
       "en/go-projects/withdrawal-errors.md",
+      "en/go-projects/safe-executor.md",
       "en/go-projects/add-element.md",
       "en/go-projects/find-min.md",
       "en/go-projects/reverse-slice.md",
@@ -86,6 +87,7 @@ nav = [
       "fa/go-projects/inventory-mutex.md",
       "fa/go-projects/select-timeout.md",
       "fa/go-projects/withdrawal-errors.md",
+      "fa/go-projects/safe-executor.md",
       "fa/go-projects/add-element.md",
       "fa/go-projects/find-min.md",
       "fa/go-projects/reverse-slice.md",
@@ -122,6 +124,7 @@ go-projects = "done"
 "go-projects/inventory-mutex" = "done"
 "go-projects/select-timeout" = "done"
 "go-projects/withdrawal-errors" = "done"
+"go-projects/safe-executor" = "done"
 "go-projects/add-element" = "done"
 "go-projects/find-min" = "done"
 "go-projects/reverse-slice" = "done"
