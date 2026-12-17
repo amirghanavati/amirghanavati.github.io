@@ -15,6 +15,7 @@ title: تمرین‌های Go Projects
 - [اولین پاسخ با select و مهلت انتظار](select-timeout.md)
 - [اعتبارسنجی برداشت و مدیریت خطا](withdrawal-errors.md)
 - [تبدیل پنیک به خطا با SafeExecutor](safe-executor.md)
+- [ساخت Gutex با کانال بافرشده](channel-mutex.md)
 
 ## پوینترها و اسلایس‌ها
 
