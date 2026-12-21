@@ -6,6 +6,20 @@ exclude_docs = "markdown.md"
 not_in_nav = """
 /en/course-exercises.md
 /fa/course-exercises.md
+/en/introduction.md
+/en/toward-larger-projects.md
+/en/project-1.md
+/en/networking-and-backend-fundamentals.md
+/en/websocket.md
+/en/project-2.md
+/en/microservices.md
+/fa/introduction.md
+/fa/toward-larger-projects.md
+/fa/project-1.md
+/fa/networking-and-backend-fundamentals.md
+/fa/websocket.md
+/fa/project-2.md
+/fa/microservices.md
 """
 # site_description = "Your project description"
 # site_author = "Your name"
@@ -21,41 +35,27 @@ nav = [
   { "Go Knowledge Base" = [
     { "English" = [
       "en/index.md",
-      "en/introduction.md",
       "en/getting-to-know-go.md",
       "en/data-structures-and-functions.md",
       "en/pointers-and-structs.md",
       "en/concurrency.md",
       "en/errors.md",
       "en/testing.md",
-      "en/toward-larger-projects.md",
-      "en/project-1.md",
       "en/databases-and-gorm.md",
-      "en/networking-and-backend-fundamentals.md",
       "en/gin.md",
       "en/echo.md",
-      "en/websocket.md",
-      "en/project-2.md",
-      "en/microservices.md",
     ] },
     { "فارسی" = [
       "fa/index.md",
-      "fa/introduction.md",
       "fa/getting-to-know-go.md",
       "fa/data-structures-and-functions.md",
       "fa/pointers-and-structs.md",
       "fa/concurrency.md",
       "fa/errors.md",
       "fa/testing.md",
-      "fa/toward-larger-projects.md",
-      "fa/project-1.md",
       "fa/databases-and-gorm.md",
-      "fa/networking-and-backend-fundamentals.md",
       "fa/gin.md",
       "fa/echo.md",
-      "fa/websocket.md",
-      "fa/project-2.md",
-      "fa/microservices.md",
     ] },
   ] },
   { "Go Projects" = [
