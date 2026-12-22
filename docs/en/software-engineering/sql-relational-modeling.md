@@ -1,5 +1,5 @@
 ---
-title: Sql & Relational Data Modeling
+title: SQL & Relational Data Modeling
 ---
 
 This page is an outline. Explanations, examples, and an exercise walkthrough will be added later.

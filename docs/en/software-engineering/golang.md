@@ -1,5 +1,5 @@
 ---
-title: Golang Programing
+title: Golang Programming
 ---
 
 This page is an outline. Explanations, examples, and an exercise walkthrough will be added later.

@@ -1,5 +1,5 @@
 ---
-title: Api Design & Service Communication Patterns
+title: API Design & Service Communication Patterns
 ---
 
 This page is an outline. Explanations, examples, and an exercise walkthrough will be added later.

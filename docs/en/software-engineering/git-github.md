@@ -1,5 +1,5 @@
 ---
-title: Git & Github
+title: Git & GitHub
 ---
 
 This page is an outline. Explanations, examples, and an exercise walkthrough will be added later.

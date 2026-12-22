@@ -27,7 +27,7 @@
     <div class="md-grid">
       <a href="{{ knowledge_home | url }}" lang="en" dir="ltr"{% if not is_projects and not is_engineering %} aria-current="location"{% endif %}>Go Knowledge Base</a>
       <a href="{{ projects_home | url }}" lang="en" dir="ltr"{% if is_projects %} aria-current="location"{% endif %}>Go Projects</a>
-      <a href="{{ engineering_home | url }}" lang="{{ locale }}" dir="{{ 'rtl' if is_persian else 'ltr' }}"{% if is_engineering %} aria-current="location"{% endif %}>{{ 'مهندسی نرم‌افزار' if is_persian else 'Software Engineering' }}</a>
+      <a href="{{ engineering_home | url }}" lang="en" dir="ltr"{% if is_engineering %} aria-current="location"{% endif %}>Software Engineering</a>
     </div>
   </nav>
 {% endblock %}

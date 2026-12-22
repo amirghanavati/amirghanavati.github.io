@@ -4,18 +4,18 @@
 
 ## مسیر مهندسی نرم‌افزار
 
-از [فهرست فارسی](docs/fa/software-engineering/index.md) یا [English learning path](docs/en/software-engineering/index.md) شروع کنید. در سایت، تب **مهندسی نرم‌افزار / Software Engineering** فهرست دسته‌بندی‌شده و وضعیت هر عنوان را نمایش می‌دهد.
+از [English learning path](docs/en/software-engineering/index.md) یا [فهرست فارسی](docs/fa/software-engineering/index.md) شروع کنید. در سایت، تب **Software Engineering** فهرست دسته‌بندی‌شده و وضعیت هر عنوان را نمایش می‌دهد.
 
-1. [Git & Github](docs/fa/software-engineering/git-github.md)
-2. [Golang Programing](docs/fa/software-engineering/golang.md)
-3. [Api Design & Service Communication Patterns](docs/fa/software-engineering/api-design.md)
-4. [Data Structures and Algorithms](docs/fa/software-engineering/data-structures.md)
-5. [Sql & Relational Data Modeling](docs/fa/software-engineering/sql-relational-modeling.md)
-6. [Data Consistency & Persistence](docs/fa/software-engineering/data-consistency.md)
-7. [Software Architecture & Design](docs/fa/software-engineering/software-architecture.md)
-8. [Authentication, Authorization & API Security](docs/fa/software-engineering/api-security.md)
-9. [Concurrency & Performance](docs/fa/software-engineering/concurrency-performance.md)
-10. [Deployment, CI/CD & Observability](docs/fa/software-engineering/devops.md)
+1. [Git & GitHub](docs/en/software-engineering/git-github.md)
+2. [Golang Programming](docs/en/software-engineering/golang.md)
+3. [API Design & Service Communication Patterns](docs/en/software-engineering/api-design.md)
+4. [Data Structures and Algorithms](docs/en/software-engineering/data-structures.md)
+5. [SQL & Relational Data Modeling](docs/en/software-engineering/sql-relational-modeling.md)
+6. [Data Consistency & Persistence](docs/en/software-engineering/data-consistency.md)
+7. [Software Architecture & Design](docs/en/software-engineering/software-architecture.md)
+8. [Authentication, Authorization & API Security](docs/en/software-engineering/api-security.md)
+9. [Concurrency & Performance](docs/en/software-engineering/concurrency-performance.md)
+10. [Deployment, CI/CD & Observability](docs/en/software-engineering/devops.md)
 
 صفحه‌های این مسیر فعلاً سرفصل هستند و همگی وضعیت `TODO` دارند. وضعیت نگارش و بازبینی هر عنوان در `zensical.toml` نگه‌داری می‌شود و سایت آن را خودکار در فهرست و صفحهٔ مطلب نمایش می‌دهد.
 
