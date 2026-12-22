@@ -21,6 +21,10 @@ extra_css = ["stylesheets/knowledge-base.css?v=19"]
 go = "https://amirghanavati.github.io/go-knowledge-base/"
 software_engineering = "https://amirghanavati.github.io/software-engineering/"
 
+[project.extra.documentation_repositories]
+go = "https://github.com/amirghanavati/go-knowledge-base"
+software_engineering = "https://github.com/amirghanavati/software-engineering"
+
 [project.theme]
 # variant = "classic"
 custom_dir = "overrides"
