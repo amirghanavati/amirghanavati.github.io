@@ -214,7 +214,7 @@ microservices = "todo"
 
 # Software engineering topics: outlines await full articles.
 "software-engineering" = "done"
-"software-engineering/git-github" = "todo"
+"software-engineering/git-github" = "in_progress"
 "software-engineering/golang" = "todo"
 "software-engineering/api-design" = "todo"
 "software-engineering/data-structures" = "todo"
