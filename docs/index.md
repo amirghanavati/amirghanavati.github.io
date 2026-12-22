@@ -1,4 +1,3 @@
 ---
-title: Go & Software Engineering
-description: Amirreza Ghanavati’s bilingual knowledge base for Go programming, worked exercises, and software engineering.
+description: About Amirreza Ghanavati, his Go projects, and his bilingual software engineering knowledge base.
 ---

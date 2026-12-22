@@ -26,7 +26,16 @@
   {% endif %}
 {% endblock %}
 
+{% block header %}
+  {% if is_home %}
+    {% include "partials/site-home-header.html" %}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
 {% block tabs %}
+  {% if not is_home %}
   <div class="kb-bar">
     <div class="md-grid kb-bar__inner">
       <nav class="kb-sections" aria-label="{{ 'بخش‌های سایت' if is_persian else 'Site sections' }}">
@@ -40,6 +49,7 @@
       </nav>
     </div>
   </div>
+  {% endif %}
 {% endblock %}
 
 {% block site_nav %}

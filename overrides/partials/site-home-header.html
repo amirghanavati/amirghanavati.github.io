@@ -1,0 +1,54 @@
+<header class="kb-home-header" data-md-component="header">
+  <div class="kb-home-header__inner">
+    <a class="kb-home-brand" href="{{ './' | url }}" aria-label="{{ config.site_name }}, home">
+      <span class="kb-home-brand__mark" aria-hidden="true">AG</span>
+      <span>{{ config.site_name }}</span>
+    </a>
+    <button class="kb-home-menu-toggle" type="button" aria-expanded="false" aria-controls="kb-home-menu" aria-label="Open menu" hidden>
+      <span class="kb-home-menu-toggle__open" aria-hidden="true">{% include ".icons/lucide/menu.svg" %}</span>
+      <span class="kb-home-menu-toggle__close" aria-hidden="true">{% include ".icons/lucide/x.svg" %}</span>
+    </button>
+    <nav class="kb-home-menu" id="kb-home-menu" aria-label="Main navigation">
+      <a href="#about" aria-current="location">About</a>
+      <a href="#docs">Docs</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/amirghanavati">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="kb-home-theme" type="button" hidden>
+      <span class="kb-home-theme__sun" aria-hidden="true">{% include ".icons/lucide/sun.svg" %}</span>
+      <span class="kb-home-theme__moon" aria-hidden="true">{% include ".icons/lucide/moon.svg" %}</span>
+    </button>
+    <script>
+      (() => {
+        const homeThemeButton = document.querySelector(".kb-home-theme");
+        const storageKey = "homepage-theme";
+        let savedTheme;
+        try {
+          savedTheme = __md_get(storageKey);
+        } catch {
+          // The toggle still works when browser storage is unavailable.
+        }
+
+        function applyTheme(theme) {
+          document.body.dataset.mdColorScheme = theme === "light" ? "default" : "slate";
+          const action = theme === "light" ? "Switch to dark mode" : "Switch to light mode";
+          homeThemeButton.setAttribute("aria-label", action);
+          homeThemeButton.title = action;
+        }
+
+        applyTheme(savedTheme === "light" ? "light" : "dark");
+        homeThemeButton.hidden = false;
+        homeThemeButton.addEventListener("click", () => {
+          const theme = document.body.dataset.mdColorScheme === "slate" ? "light" : "dark";
+          applyTheme(theme);
+          try {
+            __md_set(storageKey, theme);
+          } catch {
+            // The current theme is already applied.
+          }
+        });
+      })();
+    </script>
+  </div>
+</header>
+<script src="{{ 'javascripts/home-navigation.js' | url }}" defer></script>
