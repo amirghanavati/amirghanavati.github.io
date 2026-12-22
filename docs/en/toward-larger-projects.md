@@ -1,3 +1,0 @@
----
-title: Toward Larger Projects
----

@@ -1,8 +1,9 @@
+{% set sites = config.extra.documentation_sites %}
 <div class="kb-home">
   <section class="kb-hero" id="about" aria-labelledby="kb-home-title">
     <div class="kb-hero__copy">
       <h1 id="kb-home-title">{{ config.site_name }}</h1>
-      <p class="kb-hero__focus"><a href="{{ 'en/software-engineering/' | url }}">Software Engineer</a></p>
+      <p class="kb-hero__focus"><a href="{{ sites.software_engineering }}">Software Engineer</a></p>
       <p class="kb-hero__bio">I’m a software engineer at Dadehpardaz, where I build distributed systems with Go and Laravel.</p>
       <a class="kb-button kb-button--primary" href="#docs">Explore docs <span aria-hidden="true">↓</span></a>
     </div>
@@ -13,11 +14,11 @@
     <h2 id="kb-docs-title">Docs</h2>
     <p class="kb-section-summary">Guides and worked exercises in English and Persian.</p>
     <div class="kb-paths">
-      {% for title, summary, path, cover in [
-        ("Software Engineering", "API design, data modeling, architecture, and operations.", "en/software-engineering/", "software-engineering-docs.webp"),
-        ("Go", "Go fundamentals, concurrency, error handling, and testing.", "en/", "go-docs.webp")
+      {% for title, summary, site_url, cover in [
+        ("Software Engineering", "API design, data modeling, architecture, and operations.", sites.software_engineering, "software-engineering-docs.webp"),
+        ("Go", "Go fundamentals, concurrency, error handling, and testing.", sites.go, "go-docs.webp")
       ] %}
-        <a class="kb-path" href="{{ path | url }}" hreflang="en" aria-labelledby="kb-path-title-{{ loop.index }}">
+        <a class="kb-path" href="{{ site_url }}" aria-labelledby="kb-path-title-{{ loop.index }}">
           <img class="kb-path__cover" src="{{ ('images/' ~ cover) | url }}" width="768" height="432" alt="" loading="lazy" decoding="async">
           <div class="kb-path__body">
             <h3 id="kb-path-title-{{ loop.index }}">{{ title }}</h3>

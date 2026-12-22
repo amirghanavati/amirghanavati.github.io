@@ -2,27 +2,9 @@
 site_url = "https://amirghanavati.github.io/"
 site_name = "Amirreza Ghanavati"
 site_author = "Amirreza Ghanavati"
-site_description = "A bilingual knowledge base for Go programming and software engineering."
+site_description = "Personal website and directory of bilingual engineering documentation."
 use_directory_urls = true
 exclude_docs = "markdown.md"
-not_in_nav = """
-/en/course-exercises.md
-/fa/course-exercises.md
-/en/introduction.md
-/en/toward-larger-projects.md
-/en/project-1.md
-/en/networking-and-backend-fundamentals.md
-/en/websocket.md
-/en/project-2.md
-/en/microservices.md
-/fa/introduction.md
-/fa/toward-larger-projects.md
-/fa/project-1.md
-/fa/networking-and-backend-fundamentals.md
-/fa/websocket.md
-/fa/project-2.md
-/fa/microservices.md
-"""
 
 # copyright = "Copyright &copy; 2026 Your name"
 
@@ -30,202 +12,14 @@ not_in_nav = """
 # repo_name = "user/repo"
 # edit_uri = "edit/main/docs/"
 
-nav = [
-  "index.md",
-  { "Go" = [
-    { "English" = [
-      "en/index.md",
-      { "Start with Go" = [
-        "en/getting-to-know-go.md",
-        "en/data-structures-and-functions.md",
-        "en/pointers-and-structs.md",
-      ] },
-      { "Writing reliable Go" = [
-        "en/concurrency.md",
-        "en/errors.md",
-        "en/testing.md",
-      ] },
-      { "Databases and web" = [
-        "en/databases-and-gorm.md",
-        "en/gin.md",
-        "en/echo.md",
-      ] },
-    ] },
-    { "فارسی" = [
-      "fa/index.md",
-      { "شروع با Go" = [
-        "fa/getting-to-know-go.md",
-        "fa/data-structures-and-functions.md",
-        "fa/pointers-and-structs.md",
-      ] },
-      { "نوشتن کد قابل اعتماد" = [
-        "fa/concurrency.md",
-        "fa/errors.md",
-        "fa/testing.md",
-      ] },
-      { "پایگاه داده و وب" = [
-        "fa/databases-and-gorm.md",
-        "fa/gin.md",
-        "fa/echo.md",
-      ] },
-    ] },
-  ] },
-  { "Go Projects" = [
-    { "English" = [
-      "en/go-projects/index.md",
-      { "Types and collections" = [
-        "en/go-projects/struct-pointer-notes.md",
-        "en/go-projects/structs-and-slices.md",
-        "en/go-projects/maps-and-methods.md",
-      ] },
-      { "Concurrency" = [
-        "en/go-projects/concurrent-batches.md",
-        "en/go-projects/atomic-counters.md",
-        "en/go-projects/inventory-mutex.md",
-        "en/go-projects/select-timeout.md",
-        "en/go-projects/channel-mutex.md",
-      ] },
-      { "Error handling" = [
-        "en/go-projects/withdrawal-errors.md",
-        "en/go-projects/safe-executor.md",
-      ] },
-      { "Pointers and slices" = [
-        "en/go-projects/add-element.md",
-        "en/go-projects/find-min.md",
-        "en/go-projects/reverse-slice.md",
-        "en/go-projects/swap-elements.md",
-        "en/go-projects/remove-duplicates.md",
-        "en/go-projects/trim-capacity.md",
-      ] },
-    ] },
-    { "فارسی" = [
-      "fa/go-projects/index.md",
-      { "نوع‌ها و مجموعه‌ها" = [
-        "fa/go-projects/struct-pointer-notes.md",
-        "fa/go-projects/structs-and-slices.md",
-        "fa/go-projects/maps-and-methods.md",
-      ] },
-      { "هم‌روندی" = [
-        "fa/go-projects/concurrent-batches.md",
-        "fa/go-projects/atomic-counters.md",
-        "fa/go-projects/inventory-mutex.md",
-        "fa/go-projects/select-timeout.md",
-        "fa/go-projects/channel-mutex.md",
-      ] },
-      { "مدیریت خطا" = [
-        "fa/go-projects/withdrawal-errors.md",
-        "fa/go-projects/safe-executor.md",
-      ] },
-      { "پوینترها و اسلایس‌ها" = [
-        "fa/go-projects/add-element.md",
-        "fa/go-projects/find-min.md",
-        "fa/go-projects/reverse-slice.md",
-        "fa/go-projects/swap-elements.md",
-        "fa/go-projects/remove-duplicates.md",
-        "fa/go-projects/trim-capacity.md",
-      ] },
-    ] },
-  ] },
-  { "Software Engineering" = [
-    { "English" = [
-      "en/software-engineering/index.md",
-      { "Foundations" = [
-        "en/software-engineering/git-github.md",
-        "en/software-engineering/golang.md",
-        "en/software-engineering/data-structures.md",
-      ] },
-      { "APIs and data" = [
-        "en/software-engineering/api-design.md",
-        "en/software-engineering/sql-relational-modeling.md",
-        "en/software-engineering/data-consistency.md",
-        "en/software-engineering/api-security.md",
-      ] },
-      { "Design and operations" = [
-        "en/software-engineering/software-architecture.md",
-        "en/software-engineering/concurrency-performance.md",
-        "en/software-engineering/devops.md",
-      ] },
-    ] },
-    { "فارسی" = [
-      "fa/software-engineering/index.md",
-      { "مبانی" = [
-        "fa/software-engineering/git-github.md",
-        "fa/software-engineering/golang.md",
-        "fa/software-engineering/data-structures.md",
-      ] },
-      { "API و داده" = [
-        "fa/software-engineering/api-design.md",
-        "fa/software-engineering/sql-relational-modeling.md",
-        "fa/software-engineering/data-consistency.md",
-        "fa/software-engineering/api-security.md",
-      ] },
-      { "طراحی و عملیات" = [
-        "fa/software-engineering/software-architecture.md",
-        "fa/software-engineering/concurrency-performance.md",
-        "fa/software-engineering/devops.md",
-      ] },
-    ] },
-  ] },
-]
+nav = ["index.md"]
 
 extra_css = ["stylesheets/knowledge-base.css?v=19"]
 # extra_javascript = ["javascripts/extra.js"]
 
-[project.extra.documentation_status_labels]
-todo = "TODO"
-in_progress = "IN PROGRESS"
-done = "DONE"
-
-[project.extra.documentation_status]
-introduction = "todo"
-getting-to-know-go = "done"
-data-structures-and-functions = "done"
-pointers-and-structs = "done"
-concurrency = "done"
-errors = "done"
-testing = "done"
-course-exercises = "todo"
-go-projects = "done"
-"go-projects/struct-pointer-notes" = "done"
-"go-projects/structs-and-slices" = "done"
-"go-projects/maps-and-methods" = "done"
-"go-projects/concurrent-batches" = "done"
-"go-projects/atomic-counters" = "done"
-"go-projects/inventory-mutex" = "done"
-"go-projects/select-timeout" = "done"
-"go-projects/withdrawal-errors" = "done"
-"go-projects/safe-executor" = "done"
-"go-projects/channel-mutex" = "done"
-"go-projects/add-element" = "done"
-"go-projects/find-min" = "done"
-"go-projects/reverse-slice" = "done"
-"go-projects/swap-elements" = "done"
-"go-projects/remove-duplicates" = "done"
-"go-projects/trim-capacity" = "done"
-toward-larger-projects = "todo"
-project-1 = "todo"
-databases-and-gorm = "todo"
-networking-and-backend-fundamentals = "todo"
-gin = "todo"
-echo = "todo"
-websocket = "todo"
-project-2 = "todo"
-microservices = "todo"
-
-# Software engineering topics: outlines await full articles.
-"software-engineering" = "done"
-"software-engineering/git-github" = "in_progress"
-"software-engineering/golang" = "todo"
-"software-engineering/api-design" = "todo"
-"software-engineering/data-structures" = "todo"
-"software-engineering/sql-relational-modeling" = "todo"
-"software-engineering/data-consistency" = "todo"
-"software-engineering/software-architecture" = "todo"
-"software-engineering/api-security" = "todo"
-"software-engineering/concurrency-performance" = "todo"
-"software-engineering/devops" = "todo"
-
-[project.extra.learning_progress]
+[project.extra.documentation_sites]
+go = "https://amirghanavati.github.io/go-knowledge-base/"
+software_engineering = "https://amirghanavati.github.io/software-engineering/"
 
 [project.theme]
 # variant = "classic"
@@ -319,7 +113,6 @@ pymdownx.keys = {}
 pymdownx.magiclink = {}
 pymdownx.mark = {}
 pymdownx.smartsymbols = {}
-pymdownx.snippets = { base_path = ["includes"], check_paths = true }
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]
