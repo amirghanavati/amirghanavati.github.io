@@ -98,6 +98,34 @@ nav = [
       "fa/go-projects/trim-capacity.md",
     ] },
   ] },
+  { "Software Engineering" = [
+    { "English" = [
+      "en/software-engineering/index.md",
+      "en/software-engineering/git-github.md",
+      "en/software-engineering/golang.md",
+      "en/software-engineering/api-design.md",
+      "en/software-engineering/data-structures.md",
+      "en/software-engineering/sql-relational-modeling.md",
+      "en/software-engineering/data-consistency.md",
+      "en/software-engineering/software-architecture.md",
+      "en/software-engineering/api-security.md",
+      "en/software-engineering/concurrency-performance.md",
+      "en/software-engineering/devops.md",
+    ] },
+    { "فارسی" = [
+      "fa/software-engineering/index.md",
+      "fa/software-engineering/git-github.md",
+      "fa/software-engineering/golang.md",
+      "fa/software-engineering/api-design.md",
+      "fa/software-engineering/data-structures.md",
+      "fa/software-engineering/sql-relational-modeling.md",
+      "fa/software-engineering/data-consistency.md",
+      "fa/software-engineering/software-architecture.md",
+      "fa/software-engineering/api-security.md",
+      "fa/software-engineering/concurrency-performance.md",
+      "fa/software-engineering/devops.md",
+    ] },
+  ] },
 ]
 
 extra_css = ["stylesheets/knowledge-base.css?v=3"]
@@ -143,6 +171,19 @@ echo = "todo"
 websocket = "todo"
 project-2 = "todo"
 microservices = "todo"
+
+# Software engineering topics: outlines await full articles.
+"software-engineering" = "done"
+"software-engineering/git-github" = "todo"
+"software-engineering/golang" = "todo"
+"software-engineering/api-design" = "todo"
+"software-engineering/data-structures" = "todo"
+"software-engineering/sql-relational-modeling" = "todo"
+"software-engineering/data-consistency" = "todo"
+"software-engineering/software-architecture" = "todo"
+"software-engineering/api-security" = "todo"
+"software-engineering/concurrency-performance" = "todo"
+"software-engineering/devops" = "todo"
 
 [project.extra.learning_progress]
 

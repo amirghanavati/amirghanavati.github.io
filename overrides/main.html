@@ -6,11 +6,14 @@
 {% set is_persian = locale == "fa" %}
 {% set topic_path = path[3:] if path[:3] in ["en/", "fa/"] else "" %}
 {% set is_projects = topic_path[:12] == "go-projects/" or topic_path == "course-exercises/" %}
-{% set section_title = "Go Projects" if is_projects else "Go Knowledge Base" %}
+{% set is_engineering = topic_path[:21] == "software-engineering/" %}
+{% set section_title = "Software Engineering" if is_engineering else ("Go Projects" if is_projects else "Go Knowledge Base") %}
 {% set site_section = nav.items | selectattr("title", "equalto", section_title) | first %}
 {% set section_nav = site_section.children | selectattr("title", "equalto", "فارسی" if is_persian else "English") | first %}
 {% set knowledge_home = locale ~ "/" %}
 {% set projects_home = knowledge_home ~ "go-projects/" %}
+{% set engineering_home = knowledge_home ~ "software-engineering/" %}
+{% set section_home = engineering_home if is_engineering else (projects_home if is_projects else knowledge_home) %}
 
 {% block extrahead %}
   {% if page %}
@@ -22,8 +25,9 @@
 {% block tabs %}
   <nav class="kb-sections" aria-label="{{ 'بخش‌های سایت' if is_persian else 'Site sections' }}">
     <div class="md-grid">
-      <a href="{{ knowledge_home | url }}" lang="en" dir="ltr"{% if not is_projects %} aria-current="location"{% endif %}>Go Knowledge Base</a>
+      <a href="{{ knowledge_home | url }}" lang="en" dir="ltr"{% if not is_projects and not is_engineering %} aria-current="location"{% endif %}>Go Knowledge Base</a>
       <a href="{{ projects_home | url }}" lang="en" dir="ltr"{% if is_projects %} aria-current="location"{% endif %}>Go Projects</a>
+      <a href="{{ engineering_home | url }}" lang="{{ locale }}" dir="{{ 'rtl' if is_persian else 'ltr' }}"{% if is_engineering %} aria-current="location"{% endif %}>{{ 'مهندسی نرم‌افزار' if is_persian else 'Software Engineering' }}</a>
     </div>
   </nav>
 {% endblock %}
@@ -45,8 +49,8 @@
 
   {% if page.meta.syllabus %}
     <section class="kb-syllabus" aria-labelledby="course-syllabus">
-      <h2 id="course-syllabus">{{ 'سرفصل‌های دوره' if is_persian else 'Course syllabus' }}</h2>
-      {% set topics = section_nav.children | rejectattr("url", "equalto", locale ~ "/") | list if section_nav else [] %}
+      <h2 id="course-syllabus">{{ ('مسیر یادگیری' if is_persian else 'Learning path') if is_engineering else ('سرفصل‌های دوره' if is_persian else 'Course syllabus') }}</h2>
+      {% set topics = section_nav.children | rejectattr("url", "equalto", section_home) | list if section_nav else [] %}
       {% set learning_progress = config.extra.learning_progress %}
       {% if topics %}
         <table class="kb-syllabus-table" aria-labelledby="course-syllabus">

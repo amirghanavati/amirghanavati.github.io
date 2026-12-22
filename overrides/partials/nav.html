@@ -3,11 +3,11 @@
 {% if section_nav %}
   <nav class="md-nav md-nav--primary" aria-label="{{ lang.t('nav') }}" data-md-level="0">
     <label class="md-nav__title" for="__drawer">
-      <a href="{{ (projects_home if is_projects else knowledge_home) | url }}" class="md-nav__button md-logo" aria-label="{{ section_title }}">
+      <a href="{{ section_home | url }}" class="md-nav__button md-logo" aria-label="{{ section_title }}">
         {% include "partials/logo.html" %}
       </a>
       {% if is_persian %}
-        {{ 'تمرین‌های Go Projects' if is_projects else 'دانشنامهٔ Go' }}
+        {{ 'مهندسی نرم‌افزار' if is_engineering else ('تمرین‌های Go Projects' if is_projects else 'دانشنامهٔ Go') }}
       {% else %}
         {{ section_title }}
       {% endif %}
