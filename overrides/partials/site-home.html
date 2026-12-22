@@ -1,9 +1,11 @@
-{% set repositories = config.extra.documentation_repositories %}
+{% set sites = config.extra.documentation_sites %}
+{% set engineering_docs = sites.software_engineering ~ 'en/software-engineering/' %}
+{% set go_docs = sites.go ~ 'en/' %}
 <div class="kb-home">
   <section class="kb-hero" id="about" aria-labelledby="kb-home-title">
     <div class="kb-hero__copy">
       <h1 id="kb-home-title">{{ config.site_name }}</h1>
-      <p class="kb-hero__focus"><a href="{{ repositories.software_engineering }}">Software Engineer</a></p>
+      <p class="kb-hero__focus"><a href="{{ engineering_docs }}">Software Engineer</a></p>
       <p class="kb-hero__bio">I’m a software engineer at Dadehpardaz, where I build distributed systems with Go and Laravel.</p>
       <a class="kb-button kb-button--primary" href="#docs">Explore docs <span aria-hidden="true">↓</span></a>
     </div>
@@ -14,16 +16,16 @@
     <h2 id="kb-docs-title">Docs</h2>
     <p class="kb-section-summary">Guides and worked exercises in English and Persian.</p>
     <div class="kb-paths">
-      {% for title, summary, repository_url, cover in [
-        ("Software Engineering", "API design, data modeling, architecture, and operations.", repositories.software_engineering, "software-engineering-docs.webp"),
-        ("Go", "Go fundamentals, concurrency, error handling, and testing.", repositories.go, "go-docs.webp")
+      {% for title, summary, documentation_url, cover in [
+        ("Software Engineering", "API design, data modeling, architecture, and operations.", engineering_docs, "software-engineering-docs.webp"),
+        ("Go", "Go fundamentals, concurrency, error handling, and testing.", go_docs, "go-docs.webp")
       ] %}
-        <a class="kb-path" href="{{ repository_url }}" aria-labelledby="kb-path-title-{{ loop.index }}">
+        <a class="kb-path" href="{{ documentation_url }}" aria-labelledby="kb-path-title-{{ loop.index }}">
           <img class="kb-path__cover" src="{{ ('images/' ~ cover) | url }}" width="768" height="432" alt="" loading="lazy" decoding="async">
           <div class="kb-path__body">
             <h3 id="kb-path-title-{{ loop.index }}">{{ title }}</h3>
             <p class="kb-path__summary">{{ summary }}</p>
-            <span class="kb-path__cta" aria-hidden="true">Open repository <span>→</span></span>
+            <span class="kb-path__cta" aria-hidden="true">Open docs <span>→</span></span>
           </div>
         </a>
       {% endfor %}
