@@ -6,11 +6,7 @@
       <a href="{{ section_home | url }}" class="md-nav__button md-logo" aria-label="{{ section_title }}">
         {% include "partials/logo.html" %}
       </a>
-      {% if is_persian %}
-        {{ 'مهندسی نرم‌افزار' if is_engineering else ('تمرین‌های Go Projects' if is_projects else 'دانشنامهٔ Go') }}
-      {% else %}
-        {{ section_title }}
-      {% endif %}
+      {{ section_label }}
     </label>
     <ul class="md-nav__list" data-md-scrollfix>
       {% for nav_item in section_nav.children %}

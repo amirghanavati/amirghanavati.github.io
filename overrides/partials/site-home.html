@@ -1,0 +1,45 @@
+<div class="kb-home">
+  <section class="kb-hero" aria-labelledby="kb-home-title">
+    <div class="kb-hero__copy">
+      <h1 id="kb-home-title">Go &amp; software engineering</h1>
+      <p class="kb-hero__summary">A personal knowledge base for learning Go, practicing with worked exercises, and reviewing software engineering fundamentals. Available in English and Persian.</p>
+      <div class="kb-actions">
+        <a class="kb-button kb-button--primary" href="{{ 'en/getting-to-know-go/' | url }}">Start learning Go <span aria-hidden="true">→</span></a>
+        <a class="kb-button" href="{{ 'fa/' | url }}" lang="fa" dir="rtl">مطالعه به فارسی</a>
+      </div>
+    </div>
+    <picture class="kb-hero__art">
+      <source srcset="{{ 'images/go-workbench-small.webp' | url }} 480w, {{ 'images/go-workbench.webp' | url }} 960w" sizes="(max-width: 720px) 90vw, (max-width: 1312px) 37vw, 460px" type="image/webp">
+      <img src="{{ 'images/go-workbench.webp' | url }}" width="960" height="640" alt="" fetchpriority="high" decoding="async">
+    </picture>
+  </section>
+
+  <section class="kb-home__paths" aria-labelledby="course-syllabus">
+    <h2 id="course-syllabus">Explore the knowledge base</h2>
+    <div class="kb-paths">
+      {% for title, summary, url, icon in [
+        ("Go", "Start with the language basics, then study concurrency, error handling, and testing.", "en/", "book-open"),
+        ("Go Projects", "Work through short Go exercises with examples and complete solutions.", "en/go-projects/", "code-2"),
+        ("Software Engineering", "Browse topic outlines for APIs, data modeling, architecture, and operations.", "en/software-engineering/", "layers")
+      ] %}
+        <a class="kb-path" href="{{ url | url }}">
+          <span class="kb-path__icon" aria-hidden="true">{% include ".icons/lucide/" ~ icon ~ ".svg" %}</span>
+          <span class="kb-path__arrow" aria-hidden="true">↗</span>
+          <strong>{{ title }}</strong>
+          <span class="kb-path__summary">{{ summary }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="kb-quick" aria-labelledby="kb-quick-title">
+    <h2 id="kb-quick-title">Quick links</h2>
+    <ul role="list">
+      <li><a href="{{ 'en/concurrency/' | url }}">Concurrency</a></li>
+      <li><a href="{{ 'en/errors/' | url }}">Errors</a></li>
+      <li><a href="{{ 'en/testing/' | url }}">Testing</a></li>
+      <li><a href="https://go.dev/doc/">Official Go documentation <span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/amirghanavati">GitHub <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+</div>

@@ -1,6 +1,8 @@
 [project]
 site_url = "https://amirghanavati.github.io/"
-site_name = "Go Knowledge Base"
+site_name = "Amirreza Ghanavati"
+site_author = "Amirreza Ghanavati"
+site_description = "A bilingual knowledge base for Go programming and software engineering."
 use_directory_urls = true
 exclude_docs = "markdown.md"
 not_in_nav = """
@@ -21,8 +23,6 @@ not_in_nav = """
 /fa/project-2.md
 /fa/microservices.md
 """
-# site_description = "Your project description"
-# site_author = "Your name"
 
 # copyright = "Copyright &copy; 2026 Your name"
 
@@ -32,103 +32,143 @@ not_in_nav = """
 
 nav = [
   "index.md",
-  { "Go Knowledge Base" = [
+  { "Go" = [
     { "English" = [
       "en/index.md",
-      "en/getting-to-know-go.md",
-      "en/data-structures-and-functions.md",
-      "en/pointers-and-structs.md",
-      "en/concurrency.md",
-      "en/errors.md",
-      "en/testing.md",
-      "en/databases-and-gorm.md",
-      "en/gin.md",
-      "en/echo.md",
+      { "Start with Go" = [
+        "en/getting-to-know-go.md",
+        "en/data-structures-and-functions.md",
+        "en/pointers-and-structs.md",
+      ] },
+      { "Writing reliable Go" = [
+        "en/concurrency.md",
+        "en/errors.md",
+        "en/testing.md",
+      ] },
+      { "Databases and web" = [
+        "en/databases-and-gorm.md",
+        "en/gin.md",
+        "en/echo.md",
+      ] },
     ] },
     { "فارسی" = [
       "fa/index.md",
-      "fa/getting-to-know-go.md",
-      "fa/data-structures-and-functions.md",
-      "fa/pointers-and-structs.md",
-      "fa/concurrency.md",
-      "fa/errors.md",
-      "fa/testing.md",
-      "fa/databases-and-gorm.md",
-      "fa/gin.md",
-      "fa/echo.md",
+      { "شروع با Go" = [
+        "fa/getting-to-know-go.md",
+        "fa/data-structures-and-functions.md",
+        "fa/pointers-and-structs.md",
+      ] },
+      { "نوشتن کد قابل اعتماد" = [
+        "fa/concurrency.md",
+        "fa/errors.md",
+        "fa/testing.md",
+      ] },
+      { "پایگاه داده و وب" = [
+        "fa/databases-and-gorm.md",
+        "fa/gin.md",
+        "fa/echo.md",
+      ] },
     ] },
   ] },
   { "Go Projects" = [
     { "English" = [
       "en/go-projects/index.md",
-      "en/go-projects/struct-pointer-notes.md",
-      "en/go-projects/structs-and-slices.md",
-      "en/go-projects/maps-and-methods.md",
-      "en/go-projects/concurrent-batches.md",
-      "en/go-projects/atomic-counters.md",
-      "en/go-projects/inventory-mutex.md",
-      "en/go-projects/select-timeout.md",
-      "en/go-projects/withdrawal-errors.md",
-      "en/go-projects/safe-executor.md",
-      "en/go-projects/channel-mutex.md",
-      "en/go-projects/add-element.md",
-      "en/go-projects/find-min.md",
-      "en/go-projects/reverse-slice.md",
-      "en/go-projects/swap-elements.md",
-      "en/go-projects/remove-duplicates.md",
-      "en/go-projects/trim-capacity.md",
+      { "Types and collections" = [
+        "en/go-projects/struct-pointer-notes.md",
+        "en/go-projects/structs-and-slices.md",
+        "en/go-projects/maps-and-methods.md",
+      ] },
+      { "Concurrency" = [
+        "en/go-projects/concurrent-batches.md",
+        "en/go-projects/atomic-counters.md",
+        "en/go-projects/inventory-mutex.md",
+        "en/go-projects/select-timeout.md",
+        "en/go-projects/channel-mutex.md",
+      ] },
+      { "Error handling" = [
+        "en/go-projects/withdrawal-errors.md",
+        "en/go-projects/safe-executor.md",
+      ] },
+      { "Pointers and slices" = [
+        "en/go-projects/add-element.md",
+        "en/go-projects/find-min.md",
+        "en/go-projects/reverse-slice.md",
+        "en/go-projects/swap-elements.md",
+        "en/go-projects/remove-duplicates.md",
+        "en/go-projects/trim-capacity.md",
+      ] },
     ] },
     { "فارسی" = [
       "fa/go-projects/index.md",
-      "fa/go-projects/struct-pointer-notes.md",
-      "fa/go-projects/structs-and-slices.md",
-      "fa/go-projects/maps-and-methods.md",
-      "fa/go-projects/concurrent-batches.md",
-      "fa/go-projects/atomic-counters.md",
-      "fa/go-projects/inventory-mutex.md",
-      "fa/go-projects/select-timeout.md",
-      "fa/go-projects/withdrawal-errors.md",
-      "fa/go-projects/safe-executor.md",
-      "fa/go-projects/channel-mutex.md",
-      "fa/go-projects/add-element.md",
-      "fa/go-projects/find-min.md",
-      "fa/go-projects/reverse-slice.md",
-      "fa/go-projects/swap-elements.md",
-      "fa/go-projects/remove-duplicates.md",
-      "fa/go-projects/trim-capacity.md",
+      { "نوع‌ها و مجموعه‌ها" = [
+        "fa/go-projects/struct-pointer-notes.md",
+        "fa/go-projects/structs-and-slices.md",
+        "fa/go-projects/maps-and-methods.md",
+      ] },
+      { "هم‌روندی" = [
+        "fa/go-projects/concurrent-batches.md",
+        "fa/go-projects/atomic-counters.md",
+        "fa/go-projects/inventory-mutex.md",
+        "fa/go-projects/select-timeout.md",
+        "fa/go-projects/channel-mutex.md",
+      ] },
+      { "مدیریت خطا" = [
+        "fa/go-projects/withdrawal-errors.md",
+        "fa/go-projects/safe-executor.md",
+      ] },
+      { "پوینترها و اسلایس‌ها" = [
+        "fa/go-projects/add-element.md",
+        "fa/go-projects/find-min.md",
+        "fa/go-projects/reverse-slice.md",
+        "fa/go-projects/swap-elements.md",
+        "fa/go-projects/remove-duplicates.md",
+        "fa/go-projects/trim-capacity.md",
+      ] },
     ] },
   ] },
   { "Software Engineering" = [
     { "English" = [
       "en/software-engineering/index.md",
-      "en/software-engineering/git-github.md",
-      "en/software-engineering/golang.md",
-      "en/software-engineering/api-design.md",
-      "en/software-engineering/data-structures.md",
-      "en/software-engineering/sql-relational-modeling.md",
-      "en/software-engineering/data-consistency.md",
-      "en/software-engineering/software-architecture.md",
-      "en/software-engineering/api-security.md",
-      "en/software-engineering/concurrency-performance.md",
-      "en/software-engineering/devops.md",
+      { "Foundations" = [
+        "en/software-engineering/git-github.md",
+        "en/software-engineering/golang.md",
+        "en/software-engineering/data-structures.md",
+      ] },
+      { "APIs and data" = [
+        "en/software-engineering/api-design.md",
+        "en/software-engineering/sql-relational-modeling.md",
+        "en/software-engineering/data-consistency.md",
+        "en/software-engineering/api-security.md",
+      ] },
+      { "Design and operations" = [
+        "en/software-engineering/software-architecture.md",
+        "en/software-engineering/concurrency-performance.md",
+        "en/software-engineering/devops.md",
+      ] },
     ] },
     { "فارسی" = [
       "fa/software-engineering/index.md",
-      "fa/software-engineering/git-github.md",
-      "fa/software-engineering/golang.md",
-      "fa/software-engineering/api-design.md",
-      "fa/software-engineering/data-structures.md",
-      "fa/software-engineering/sql-relational-modeling.md",
-      "fa/software-engineering/data-consistency.md",
-      "fa/software-engineering/software-architecture.md",
-      "fa/software-engineering/api-security.md",
-      "fa/software-engineering/concurrency-performance.md",
-      "fa/software-engineering/devops.md",
+      { "مبانی" = [
+        "fa/software-engineering/git-github.md",
+        "fa/software-engineering/golang.md",
+        "fa/software-engineering/data-structures.md",
+      ] },
+      { "API و داده" = [
+        "fa/software-engineering/api-design.md",
+        "fa/software-engineering/sql-relational-modeling.md",
+        "fa/software-engineering/data-consistency.md",
+        "fa/software-engineering/api-security.md",
+      ] },
+      { "طراحی و عملیات" = [
+        "fa/software-engineering/software-architecture.md",
+        "fa/software-engineering/concurrency-performance.md",
+        "fa/software-engineering/devops.md",
+      ] },
     ] },
   ] },
 ]
 
-extra_css = ["stylesheets/knowledge-base.css?v=3"]
+extra_css = ["stylesheets/knowledge-base.css?v=4"]
 # extra_javascript = ["javascripts/extra.js"]
 
 [project.extra.documentation_status_labels]
@@ -219,8 +259,8 @@ features = [
 
 # logo = "assets/logo.png"
 
-# [project.theme.icon]
-# logo = "lucide/smile"
+[project.theme.icon]
+logo = "lucide/terminal"
 
 # [project.theme.font]
 # text = "Inter"

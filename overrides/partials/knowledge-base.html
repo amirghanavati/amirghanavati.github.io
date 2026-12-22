@@ -1,5 +1,6 @@
 {% macro badge(state) -%}
-  <bdi class="kb-status kb-status--{{ state }}" lang="en" dir="ltr">{{ config.extra.documentation_status_labels[state] }}</bdi>
+  {% set labels = {"done": "آماده", "in_progress": "در حال نگارش", "todo": "در صف نگارش"} %}
+  <bdi class="kb-status kb-status--{{ state }}">{{ labels[state] if is_persian else config.extra.documentation_status_labels[state] }}</bdi>
 {%- endmacro %}
 
 {% macro status(topic) -%}
@@ -7,23 +8,34 @@
   {{ badge(state if state in config.extra.documentation_status_labels else "todo") }}
 {%- endmacro %}
 
-{% macro syllabus_rows(items, learning_progress) -%}
-  {% for item in items %}
-    {% if item.children %}
-      <tr class="kb-syllabus-section">
-        <td colspan="{{ 3 if learning_progress else 2 }}">{{ item.title | e }}</td>
-      </tr>
-      {{ syllabus_rows(item.children, learning_progress) }}
-    {% elif item.url %}
-      {% set topic = item.url[3:-1] %}
-      <tr>
-        <th scope="row"><a href="{{ item.url | url }}">{{ item.title | e }}</a></th>
-        <td>{{ status(topic) }}</td>
-        {% if learning_progress %}
-          {% set percent = learning_progress[topic] %}
-          <td>{% if percent is number %}<bdi dir="ltr">{{ percent }}%</bdi>{% else %}—{% endif %}</td>
-        {% endif %}
-      </tr>
-    {% endif %}
-  {% endfor %}
+{% macro catalog(items) -%}
+  <ul class="kb-catalog" role="list">
+    {% for item in items %}
+      {% if item.children %}
+        <li class="kb-catalog__group">
+          <h3>{{ item.title | e }}</h3>
+          {{ catalog(item.children) }}
+        </li>
+      {% elif item.url %}
+        {% set topic = item.url[3:-1] %}
+        {% set percent = config.extra.learning_progress[topic] %}
+        <li>
+          <a class="kb-row" href="{{ item.url | url }}">
+            <span class="kb-row__title">{{ item.title | e }}</span>
+            <span class="kb-row__meta">
+              {{ status(topic) }}
+              {% if percent is number %}<bdi aria-label="{{ 'پیشرفت یادگیری' if is_persian else 'Learning progress' }}: {{ percent }}%">{{ percent }}%</bdi>{% endif %}
+            </span>
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+{%- endmacro %}
+
+{% macro neighbor(item, label) -%}
+  <a href="{{ item.url | url }}">
+    <span>{{ label }}</span>
+    <strong>{{ item.title | e }}</strong>
+  </a>
 {%- endmacro %}

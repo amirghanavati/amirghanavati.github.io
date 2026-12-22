@@ -1,19 +1,23 @@
 {% extends "base.html" %}
-{% import "partials/knowledge-base.html" as kb with context %}
 
 {% set path = page.url | d("") %}
 {% set locale = path[:2] if path[:3] in ["en/", "fa/"] else "en" %}
 {% set is_persian = locale == "fa" %}
 {% set topic_path = path[3:] if path[:3] in ["en/", "fa/"] else "" %}
+{% set is_home = page and not path %}
 {% set is_projects = topic_path[:12] == "go-projects/" or topic_path == "course-exercises/" %}
 {% set is_engineering = topic_path[:21] == "software-engineering/" %}
-{% set section_title = "Software Engineering" if is_engineering else ("Go Projects" if is_projects else "Go Knowledge Base") %}
+{% set section_title = "Software Engineering" if is_engineering else ("Go Projects" if is_projects else "Go") %}
+{% set section_label = ('مهندسی نرم‌افزار' if is_engineering else ('تمرین‌های Go' if is_projects else 'دانشنامهٔ Go')) if is_persian else section_title %}
 {% set site_section = nav.items | selectattr("title", "equalto", section_title) | first %}
 {% set section_nav = site_section.children | selectattr("title", "equalto", "فارسی" if is_persian else "English") | first %}
 {% set knowledge_home = locale ~ "/" %}
 {% set projects_home = knowledge_home ~ "go-projects/" %}
 {% set engineering_home = knowledge_home ~ "software-engineering/" %}
 {% set section_home = engineering_home if is_engineering else (projects_home if is_projects else knowledge_home) %}
+{% set is_section_home = path == section_home %}
+{% set is_article = page and path and not is_section_home %}
+{% import "partials/knowledge-base.html" as kb with context %}
 
 {% block extrahead %}
   {% if page %}
@@ -23,57 +27,70 @@
 {% endblock %}
 
 {% block tabs %}
-  <nav class="kb-sections" aria-label="{{ 'بخش‌های سایت' if is_persian else 'Site sections' }}">
-    <div class="md-grid">
-      <a href="{{ knowledge_home | url }}" lang="en" dir="ltr"{% if not is_projects and not is_engineering %} aria-current="location"{% endif %}>Go Knowledge Base</a>
-      <a href="{{ projects_home | url }}" lang="en" dir="ltr"{% if is_projects %} aria-current="location"{% endif %}>Go Projects</a>
-      <a href="{{ engineering_home | url }}" lang="en" dir="ltr"{% if is_engineering %} aria-current="location"{% endif %}>Software Engineering</a>
+  <div class="kb-bar">
+    <div class="md-grid kb-bar__inner">
+      <nav class="kb-sections" aria-label="{{ 'بخش‌های سایت' if is_persian else 'Site sections' }}">
+        <a href="{{ knowledge_home | url }}"{% if path and not is_projects and not is_engineering %} aria-current="location"{% endif %}>{{ 'دانشنامهٔ Go' if is_persian else 'Go' }}</a>
+        <a href="{{ projects_home | url }}"{% if is_projects %} aria-current="location"{% endif %}>{{ 'تمرین‌های Go' if is_persian else 'Go Projects' }}</a>
+        <a href="{{ engineering_home | url }}"{% if is_engineering %} aria-current="location"{% endif %}>{{ 'مهندسی نرم‌افزار' if is_persian else 'Software Engineering' }}</a>
+      </nav>
+      <nav class="kb-languages" aria-label="{{ 'انتخاب زبان' if is_persian else 'Language switcher' }}">
+        <a href="{{ ('en/' ~ topic_path) | url }}" lang="en" hreflang="en" dir="ltr"{% if locale == 'en' and path %} aria-current="page"{% endif %}>English</a>
+        <a href="{{ ('fa/' ~ topic_path) | url }}" lang="fa" hreflang="fa" dir="rtl"{% if is_persian %} aria-current="page"{% endif %}>فارسی</a>
+      </nav>
     </div>
-  </nav>
+  </div>
+{% endblock %}
+
+{% block site_nav %}
+  {% if not is_home %}
+    {{ super() }}
+  {% endif %}
 {% endblock %}
 
 {% block content %}
-  <nav class="kb-language-switcher" aria-label="{{ 'انتخاب زبان' if is_persian else 'Language switcher' }}">
-    <a href="{{ ('en/' ~ topic_path) | url }}" lang="en" hreflang="en" dir="ltr"{% if path[:3] == 'en/' %} aria-current="page"{% endif %}>{{ 'English' if path else 'Go Knowledge Base (English)' }}</a>
-    <a href="{{ ('fa/' ~ topic_path) | url }}" lang="fa" hreflang="fa" dir="rtl"{% if is_persian %} aria-current="page"{% endif %}>{{ 'فارسی' if path else 'دانشنامهٔ Go (فارسی)' }}</a>
-  </nav>
-
-  {% if topic_path %}
-    <p class="kb-topic-status">
-      {{ 'وضعیت مستندات' if is_persian else 'Documentation status' }}
-      {{ kb.status(topic_path[:-1]) }}
-    </p>
-  {% endif %}
-
-  {{ super() }}
-
-  {% if page.meta.syllabus %}
-    <section class="kb-syllabus" aria-labelledby="course-syllabus">
-      <h2 id="course-syllabus">{{ ('مسیر یادگیری' if is_persian else 'Learning path') if is_engineering else ('سرفصل‌های دوره' if is_persian else 'Course syllabus') }}</h2>
-      {% set topics = section_nav.children | rejectattr("url", "equalto", section_home) | list if section_nav else [] %}
-      {% set learning_progress = config.extra.learning_progress %}
-      {% if topics %}
-        <table class="kb-syllabus-table" aria-labelledby="course-syllabus">
-          <thead>
-            <tr>
-              <th scope="col">{{ 'موضوع' if is_persian else 'Topic' }}</th>
-              <th scope="col">{{ 'وضعیت مستندات' if is_persian else 'Documentation status' }}</th>
-              {% if learning_progress %}
-                <th scope="col">{{ 'پیشرفت یادگیری' if is_persian else 'Learning progress' }}</th>
-              {% endif %}
-            </tr>
-          </thead>
-          <tbody>{{ kb.syllabus_rows(topics, learning_progress) }}</tbody>
-        </table>
-      {% else %}
-        <p class="kb-syllabus-empty">{{ 'در انتظار دریافت سرفصل‌های دوره.' if is_persian else 'Awaiting the course syllabus.' }}</p>
-      {% endif %}
-      <p class="kb-status-legend">
-        <span>{{ 'وضعیت‌های مستندات' if is_persian else 'Documentation statuses' }}</span>
-        {% for state in ["todo", "in_progress", "done"] %}
-          {{ kb.badge(state) }}
-        {% endfor %}
+  {% if is_home %}
+    {% include "partials/site-home.html" %}
+  {% else %}
+    {% if is_article %}
+      <nav class="kb-breadcrumb" aria-label="{{ 'مسیر صفحه' if is_persian else 'Breadcrumb' }}">
+        <a href="{{ section_home | url }}">{{ section_label }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ page.title | e }}</span>
+      </nav>
+      <p class="kb-topic-status">
+        {{ 'وضعیت مطلب' if is_persian else 'Writing status' }}
+        {{ kb.status(topic_path[:-1]) }}
       </p>
-    </section>
+    {% endif %}
+
+    {{ super() }}
+
+    {% if page.meta.syllabus %}
+      <section class="kb-syllabus" aria-labelledby="course-syllabus">
+        <h2 id="course-syllabus">{{ 'مسیر یادگیری' if is_persian else 'Learning path' }}</h2>
+        {% set topics = section_nav.children | rejectattr("url", "equalto", section_home) | list %}
+        {{ kb.catalog(topics) }}
+        <p class="kb-status-legend">
+          <span>{{ 'وضعیت نگارش مطالب' if is_persian else 'Writing status' }}</span>
+          {% for state in ["done", "in_progress", "todo"] %}
+            {{ kb.badge(state) }}
+          {% endfor %}
+        </p>
+      </section>
+    {% endif %}
+
+    {% if is_article %}
+      {% set prev = page.previous_page %}
+      {% set next = page.next_page %}
+      {% set show_prev = prev and prev.url != section_home and prev.url[:section_home | length] == section_home and (is_projects or is_engineering or '/' not in prev.url[3:-1]) %}
+      {% set show_next = next and next.url != section_home and next.url[:section_home | length] == section_home and (is_projects or is_engineering or '/' not in next.url[3:-1]) %}
+      {% if show_prev or show_next %}
+        <nav class="kb-pagination" aria-label="{{ 'مرور مطالب' if is_persian else 'Browse topics' }}">
+          {% if show_prev %}{{ kb.neighbor(prev, 'مطلب قبلی' if is_persian else 'Previous topic') }}{% endif %}
+          {% if show_next %}{{ kb.neighbor(next, 'مطلب بعدی' if is_persian else 'Next topic') }}{% endif %}
+        </nav>
+      {% endif %}
+    {% endif %}
   {% endif %}
 {% endblock %}
