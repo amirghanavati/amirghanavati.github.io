@@ -1,5 +1,5 @@
 {% set sites = config.extra.documentation_sites %}
-{% set engineering_docs = sites.software_engineering ~ 'en/software-engineering/' %}
+{% set engineering_docs = sites.software_engineering | trim('/') %}
 {% set go_docs = sites.go ~ 'en/' %}
 <div class="kb-home">
   <section class="kb-hero" id="about" aria-labelledby="kb-home-title">
@@ -14,7 +14,7 @@
 
   <section class="kb-home__paths" id="docs" aria-labelledby="kb-docs-title">
     <h2 id="kb-docs-title">Docs</h2>
-    <p class="kb-section-summary">Guides and worked exercises in English and Persian.</p>
+    <p class="kb-section-summary">Guides in English and Persian.</p>
     <div class="kb-paths">
       {% for title, summary, documentation_url, cover in [
         ("Software Engineering", "API design, data modeling, architecture, and operations.", engineering_docs, "software-engineering-docs.webp"),

@@ -2,8 +2,8 @@
 
 [Central website](https://amirghanavati.github.io/) linking directly to independent bilingual documentation sites.
 
-- Go lessons and worked exercises. [Website](https://amirghanavati.github.io/go-knowledge-base/en/) · [Repository](https://github.com/amirghanavati/go-knowledge-base)
-- Software engineering learning path. [Website](https://amirghanavati.github.io/software-engineering/en/software-engineering/) · [Repository](https://github.com/amirghanavati/software-engineering)
+- Go lessons. [Website](https://amirghanavati.github.io/go-knowledge-base/en/) · [Repository](https://github.com/amirghanavati/go-knowledge-base)
+- Software engineering learning path. [Website](https://amirghanavati.github.io/software-engineering) · [Repository](https://github.com/amirghanavati/software-engineering)
 
 Documentation card destinations are configured in `zensical.toml` and displayed by `overrides/partials/site-home.html`.
 
