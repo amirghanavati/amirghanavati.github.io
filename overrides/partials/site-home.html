@@ -1,6 +1,6 @@
 {% set sites = config.extra.documentation_sites %}
 {% set engineering_docs = sites.software_engineering | trim('/') %}
-{% set go_docs = sites.go ~ 'en/' %}
+{% set go_docs = sites.go | trim('/') %}
 <div class="kb-home">
   <section class="kb-hero" id="about" aria-labelledby="kb-home-title">
     <div class="kb-hero__copy">

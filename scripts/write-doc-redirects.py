@@ -27,8 +27,8 @@ def main():
             old_path = f"{language}/{topic_path}".rstrip("/") + "/"
             if topic == "software-engineering/index" and language == "en":
                 destination = site
-            elif topic == "course-exercises" or topic.startswith("go-projects/"):
-                destination = f"{site}{language}/"
+            elif topic in ("index", "course-exercises") or topic.startswith("go-projects/"):
+                destination = site if language == "en" else f"{site}fa/"
             else:
                 destination = site + old_path
             target = escape(destination, quote=True)
