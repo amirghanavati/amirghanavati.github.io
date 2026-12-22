@@ -1,0 +1,32 @@
+{% set milestones = [
+  (195, 92, "Git & GitHub", "Git و GitHub"),
+  (382, 92, "Go & Algorithms", "Go و الگوریتم‌ها"),
+  (431, 207, "APIs & Security", "API و امنیت"),
+  (239, 207, "SQL & Consistency", "SQL و سازگاری داده"),
+  (227, 323, "Design & Performance", "معماری و کارایی"),
+  (434, 323, "Deploy & Observe", "استقرار و پایش"),
+] %}
+{% set road = "M 68 92 H 442 C 510 92 552 113 552 150 S 510 207 442 207 H 190 C 121 207 82 230 82 265 S 121 323 190 323 H 572" %}
+
+<svg xmlns="http://www.w3.org/2000/svg" class="kb-roadmap" viewBox="0 0 640 386" role="img" aria-labelledby="roadmap-name roadmap-description" lang="{{ locale }}" xml:lang="{{ locale }}">
+  <title id="roadmap-name">{{ 'نقشهٔ راه مهندسی نرم‌افزار' if is_persian else 'Software engineering roadmap' }}</title>
+  <desc id="roadmap-description">{{ 'شش ایستگاه از شروع تا پایان: ' if is_persian else 'Six milestones from start to finish: ' }}{% for x, y, en, fa in milestones %}{{ (fa if is_persian else en) | e }}{{ '، ' if is_persian and not loop.last else (', ' if not loop.last else '.') }}{% endfor %}</desc>
+  <rect width="640" height="386" fill="#fff" />
+  <g fill="none" stroke-linecap="round">
+    <path d="{{ road }}" stroke="#182941" stroke-width="18" />
+    <path d="{{ road }}" stroke="#e7f2fa" stroke-width="15" />
+    <path d="{{ road }}" stroke="#182941" stroke-opacity=".36" stroke-width="1.2" stroke-dasharray="5 10" />
+  </g>
+  <g fill="#182941" font-family="Vazirmatn, system-ui, sans-serif" font-size="19" font-weight="600" text-anchor="middle" direction="{{ 'rtl' if is_persian else 'ltr' }}">
+    {% for x, y, en, fa in milestones %}
+      <path d="M {{ x }} {{ y - 25 }} V {{ y }}" stroke="#182941" stroke-width="1.2" />
+      <circle cx="{{ x }}" cy="{{ y }}" r="5" fill="#fff" stroke="#182941" stroke-width="1.5" />
+      <text x="{{ x }}" y="{{ y - 34 }}">{{ (fa if is_persian else en) | e }}</text>
+    {% endfor %}
+    <path d="M 68 92 V 112 M 572 323 V 343" fill="none" stroke="#26786f" stroke-width="1.4" />
+    <circle cx="68" cy="92" r="5" fill="#26786f" stroke="#fff" stroke-width="1.5" />
+    <circle cx="572" cy="323" r="5" fill="#26786f" stroke="#fff" stroke-width="1.5" />
+    <text x="68" y="134" fill="#26786f" font-weight="700">{{ 'شروع' if is_persian else 'START' }}</text>
+    <text x="572" y="365" fill="#26786f" font-weight="700">{{ 'پایان' if is_persian else 'FINISH' }}</text>
+  </g>
+</svg>

@@ -69,6 +69,9 @@
     {% if page.meta.syllabus %}
       <section class="kb-syllabus" aria-labelledby="course-syllabus">
         <h2 id="course-syllabus">{{ 'مسیر یادگیری' if is_persian else 'Learning path' }}</h2>
+        {% if is_engineering and is_section_home %}
+          {% include "partials/engineering-roadmap.html" %}
+        {% endif %}
         {% set topics = section_nav.children | rejectattr("url", "equalto", section_home) | list %}
         {{ kb.catalog(topics) }}
         <p class="kb-status-legend">
