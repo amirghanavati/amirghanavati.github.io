@@ -33,6 +33,9 @@ def main():
                 destination = site if slug in ("index", "course-exercises") or slug.startswith("go-projects/") else site + slug + "/"
             elif topic == "course-exercises" or topic.startswith("go-projects/"):
                 destination = site + "fa/"
+            elif topic.startswith("software-engineering/"):
+                slug = topic.removeprefix("software-engineering/")
+                destination = site + "fa/" + (slug + "/" if slug != "index" else "")
             else:
                 destination = site + old_path
             target = escape(destination, quote=True)
